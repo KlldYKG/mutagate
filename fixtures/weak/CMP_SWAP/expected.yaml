@@ -1,0 +1,14 @@
+fixture: "weak/CMP_SWAP"
+operator_id: "CMP_SWAP"
+strength: "weak"
+description: "弱测试只验证 20 岁可通过，未覆盖 18/17 边界；把 >= 改回 > 后测试仍通过"
+expected_exit_code: 1
+expected_all_killed: false
+expected_mutants:
+  - operator_id: "CMP_SWAP"
+    file: "app.py"
+    line: 2
+    col: 19
+    original: ">="
+    mutated: ">"
+    verdict: "SURVIVED"

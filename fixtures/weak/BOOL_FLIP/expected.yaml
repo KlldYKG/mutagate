@@ -1,0 +1,14 @@
+fixture: "weak/BOOL_FLIP"
+operator_id: "BOOL_FLIP"
+strength: "weak"
+description: "弱测试只断言返回 bool，不检查开关值；True 变异为 False 后测试仍通过"
+expected_exit_code: 1
+expected_all_killed: false
+expected_mutants:
+  - operator_id: "BOOL_FLIP"
+    file: "app.py"
+    line: 2
+    col: 15
+    original: "True"
+    mutated: "False"
+    verdict: "SURVIVED"
