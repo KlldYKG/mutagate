@@ -1,0 +1,14 @@
+fixture: "strong/COND_NEGATE"
+operator_id: "COND_NEGATE"
+strength: "strong"
+description: "head 修正为已验证可发布、未验证不可发布并更新断言；条件取反被捕获"
+expected_exit_code: 0
+expected_all_killed: true
+expected_mutants:
+  - operator_id: "COND_NEGATE"
+    file: "app.py"
+    line: 3
+    col: 8
+    original: "is_verified"
+    mutated: "not (is_verified)"
+    verdict: "KILLED"
