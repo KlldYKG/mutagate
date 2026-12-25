@@ -1,0 +1,7 @@
+# Normalize text files to LF in the working tree on every platform.
+# Fixture repositories are built from working-tree files with core.autocrlf=false;
+# forcing LF keeps their commit SHAs and example stable_hash reproducible on Windows.
+* text=auto eol=lf
+
+# Word documents are binary; never apply line-ending conversion.
+*.docx binary

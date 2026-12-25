@@ -1,0 +1,68 @@
+# Code owners for Mutagate.
+#
+# 代码归属（2026-12-20 已填入真实 GitHub 账号；姓名、学号见 docs/contributors.md）：
+#   成员 A（组长）：@KlldYKG
+#   成员 B：        @KLLDzs
+#   成员 C：        @Holy-Vivian
+#   成员 D：        @tteok11
+#   成员 E：        @klldlhm
+
+# 成员 A：变更定位、流程编排、共享契约模型与项目协调
+/src/mutagate/diffscope/ @KlldYKG
+/src/mutagate/engine.py @KlldYKG
+/src/mutagate/models.py @KlldYKG
+/src/mutagate/config.py @KlldYKG
+/src/mutagate/__init__.py @KlldYKG
+/src/mutagate/_version.py @KlldYKG
+
+# 成员 B：算子库 + CMP_SWAP / BOOL_FLIP / INPLACE_SWAP 夹具（v1.1 核心代码均衡分工）
+/src/mutagate/mutators/ @KLLDzs
+/fixtures/weak/CMP_SWAP/ @KLLDzs
+/fixtures/strong/CMP_SWAP/ @KLLDzs
+/fixtures/weak/BOOL_FLIP/ @KLLDzs
+/fixtures/strong/BOOL_FLIP/ @KLLDzs
+/fixtures/weak/INPLACE_SWAP/ @KLLDzs
+/fixtures/strong/INPLACE_SWAP/ @KLLDzs
+
+# 成员 C：隔离执行与并行调度 + BOOLOP_SWAP / ARITH_SWAP 夹具
+/src/mutagate/runner/ @Holy-Vivian
+/fixtures/weak/BOOLOP_SWAP/ @Holy-Vivian
+/fixtures/strong/BOOLOP_SWAP/ @Holy-Vivian
+/fixtures/weak/ARITH_SWAP/ @Holy-Vivian
+/fixtures/strong/ARITH_SWAP/ @Holy-Vivian
+
+# 成员 D：报告渲染（HTML/JSON/终端/Markdown）、CLI + 示例报告 + COND_NEGATE / RETURN_NONE 夹具
+/src/mutagate/report/__init__.py @tteok11
+/src/mutagate/report/html.py @tteok11
+/src/mutagate/report/json_report.py @tteok11
+/src/mutagate/report/markdown.py @tteok11
+/src/mutagate/report/terminal.py @tteok11
+/src/mutagate/cli.py @tteok11
+/src/mutagate/__main__.py @tteok11
+/examples/ @tteok11
+/fixtures/weak/COND_NEGATE/ @tteok11
+/fixtures/strong/COND_NEGATE/ @tteok11
+/fixtures/weak/RETURN_NONE/ @tteok11
+/fixtures/strong/RETURN_NONE/ @tteok11
+
+# 成员 E：证据库（mutant_evidence）、报告确定性核心、证据历史对比、验证/测试/脚本/CI/文档/论文/发布
+/src/mutagate/store.py @klldlhm
+/src/mutagate/report/core.py @klldlhm
+/src/mutagate/history.py @klldlhm
+/verify/ @klldlhm
+/tests/ @klldlhm
+/scripts/ @klldlhm
+/.github/ @klldlhm
+/docs/ @klldlhm
+/paper/ @klldlhm
+/demo/ @klldlhm
+
+# 根配置与总览文档：组长 + 发布负责人共同评审
+/pyproject.toml @KlldYKG @klldlhm
+/README.md @KlldYKG @klldlhm
+/CONTRIBUTING.md @KlldYKG @klldlhm
+/CODEOWNERS @KlldYKG
+/CHANGELOG.md @klldlhm
+/ROADMAP.md @KlldYKG
+/LICENSE @KlldYKG
+/.gitignore @klldlhm
