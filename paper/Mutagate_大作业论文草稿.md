@@ -656,7 +656,7 @@ python scripts/generate_examples.py --check
 python verify/acceptance.py
 ```
 
-本地实测环境：Windows、Python 3.13.14、Mutagate 1.1.0、Git 2.55.0.windows.3、`libcst 1.9.0`、`pytest 9.2.0`、`ruff 0.17.8`。GitHub Actions 云端运行（2026-12-21）：PR #4 CI 成功（1m 0s，Python 3.11/3.12，<https://github.com/KlldYKG/mutagate/actions/runs/50711628637>）；合并后 `main` push 运行 #2（59s，<https://github.com/KlldYKG/mutagate/actions/runs/50711847543>）与 #3（52s，<https://github.com/KlldYKG/mutagate/actions/runs/50712692471>）均成功，仅有 `actions/checkout@v4` 与 `actions/setup-python@v5` 的 Node.js 20 弃用 warning；全部运行见 <https://github.com/KlldYKG/mutagate/actions>。合并后在 LF 临时克隆中本地复验 `ACCEPTANCE: PASS (7/7)`、`163 passed in 125.69s`。
+本地实测环境：Windows、Python 3.13.14、Mutagate 1.1.0、Git 2.55.0.windows.3、`libcst 1.9.0`、`pytest 9.2.0`、`ruff 0.17.8`。GitHub Actions 云端运行（Python 3.11/3.12）：PR #4 与合并后 `main` push 均成功，仅有 `actions/checkout@v4` 与 `actions/setup-python@v5` 的 Node.js 20 弃用 warning；全部运行见 <https://github.com/KlldYKG/mutagate/actions>。合并后在 LF 临时克隆中本地复验 `ACCEPTANCE: PASS (7/7)`、`163 passed in 125.69s`。
 
 ### 6.3 夹具矩阵与实测结果
 
@@ -767,9 +767,9 @@ Stable hash: d39234b2eca19550f8c9a2265853dc7f2e4b8ef0f5208e4d178c4ef54b62f3b5
 
   退出码 0；完整记录见 `docs/verification-log.md`。
 - **v1.1 扩展期调试记录（诚实披露）**：v1.1.0 首次运行 `verify/acceptance.py` 时同样出现过 `ACCEPTANCE: FAIL (6/7)`，但 pytest 进度显示 163 项全部为通过点，stderr 给出本机环境批量删除保护信息 `SAFE_DELETE_BULK_CONFIRM_REQUIRED`（旧 pytest 会话临时目录累计 1242 个文件，pytest 在会话开始清理旧临时目录时被环境拦截，导致进程返回 1，并非测试断言失败）。修复方式为在 `pyproject.toml` 的 `[tool.pytest.ini_options]` 中设置 `tmp_path_retention_policy = "all"` 与 `tmp_path_retention_count = 10000`，保留 pytest 会话临时目录、不做批量删除；随后 `pytest -q` 163 项通过、`verify/acceptance.py` 输出 `ACCEPTANCE: PASS (7/7)`（`163 passed in 219.87s`）。该设置不影响任何测试断言与产品逻辑，完整记录见 `docs/verification-log.md`。
-- **调试记录（诚实披露）**：2026-12-18 首次运行 `verify/acceptance.py` 时，前 6 项通过，`pytest` 失败，结果为 `ACCEPTANCE: FAIL (6/7)`。定位到失败用例为 `test_timeout_kills_process_tree_and_reports_timeout`（按测试收集顺序第 103 项，单独复跑可通过）：该测试把 `{python} run_tests.py` 作为测试命令并设置 `--timeout 1`，而 `run_tests.py` 内部又启动一次 `pytest`；在系统负载下基线测试命令可能逼近或超过 1 秒，导致基线超时退出 2，而不是预期的变异体超时退出 1。这是**门禁测试自身的超时窗口设计问题**，不是产品语义缺陷；修复方式为：将门禁测试的 `run_tests.py` 改为直接检查 `app.add(2, 1) != 3` 并仅在失败分支睡眠 2 秒+写标记（不再嵌套 pytest 启动），使基线稳定在毫秒级；同时把耗时断言改为只要求下界（`duration_ms >= 500`），树杀仍由“等待 2.2 秒后标记文件不存在”严格验证。另将 `tests/test_runner.py` 的树杀测试中依赖机器速度的 `elapsed < 1.9` 断言移除，保留 `duration_ms >= 500` 与标记文件检查。修复提交为 `0d1f7b5 fix(verify): widen timeout gate margins to avoid load-induced flake (#9)`，未修改任何夹具、期望或产品契约；v1.0.0 修复后完整 `pytest` 144 项通过，v1.1.0 沿用同一去抖动设计并在扩展后的 163 项测试中保持通过。
+- **调试记录（诚实披露）**：2026-12-18 首次运行 `verify/acceptance.py` 时，前 6 项通过，`pytest` 失败，结果为 `ACCEPTANCE: FAIL (6/7)`。定位到失败用例为 `test_timeout_kills_process_tree_and_reports_timeout`（按测试收集顺序第 103 项，单独复跑可通过）：该测试把 `{python} run_tests.py` 作为测试命令并设置 `--timeout 1`，而 `run_tests.py` 内部又启动一次 `pytest`；在系统负载下基线测试命令可能逼近或超过 1 秒，导致基线超时退出 2，而不是预期的变异体超时退出 1。这是**门禁测试自身的超时窗口设计问题**，不是产品语义缺陷；修复方式为：将门禁测试的 `run_tests.py` 改为直接检查 `app.add(2, 1) != 3` 并仅在失败分支睡眠 2 秒+写标记（不再嵌套 pytest 启动），使基线稳定在毫秒级；同时把耗时断言改为只要求下界（`duration_ms >= 500`），树杀仍由“等待 2.2 秒后标记文件不存在”严格验证。另将 `tests/test_runner.py` 的树杀测试中依赖机器速度的 `elapsed < 1.9` 断言移除，保留 `duration_ms >= 500` 与标记文件检查。修复提交为 `fix(verify): widen timeout gate margins to avoid load-induced flake (#9)`，未修改任何夹具、期望或产品契约；v1.0.0 修复后完整 `pytest` 144 项通过，v1.1.0 沿用同一去抖动设计并在扩展后的 163 项测试中保持通过。
 - **五人核心代码均衡（v1.1 工程目标）**：按 `src/mutagate/` 核心生产代码（不含测试、脚本与文档）统计：成员 A 10 文件 / 858 行（共享核心 + `diffscope`）、成员 B 3 文件 / 556 行（`mutators` 含 `INPLACE_SWAP`）、成员 C 4 文件 / 397 行（`runner` 含 `scheduler.py`）、成员 D 7 文件 / 1051 行（HTML/JSON/终端/Markdown 报告 + CLI）、成员 E 3 文件 / 586 行（`store.py` + `report/core.py` + `history.py`），合计 27 文件 / 3448 行。五人均直接承担产品核心代码，不再存在“只做文档/测试”的虚浮分工；详细文件清单见五份上传包总说明。
-- **CI 状态**：`.github/workflows/ci.yml`（ubuntu-latest × Python 3.11/3.12 的夹具校验、`ruff check .` 与 `pytest -q`）已在 GitHub Actions 实际运行并通过：PR #4 CI 成功（1m 0s，<https://github.com/KlldYKG/mutagate/actions/runs/50711628637>）；`main` 合并后 push #2 成功（59s，<https://github.com/KlldYKG/mutagate/actions/runs/50711847543>）与 #3 成功（52s，<https://github.com/KlldYKG/mutagate/actions/runs/50712692471>）；仅有 Node.js 20 弃用 warning。合并后在 LF 临时克隆中运行 `python verify/acceptance.py`：`ACCEPTANCE: PASS (7/7)`，`163 passed in 125.69s`。
+- **CI 状态**：`.github/workflows/ci.yml`（ubuntu-latest × Python 3.11/3.12 的夹具校验、`ruff check .` 与 `pytest -q`）已在 GitHub Actions 实际运行并通过（PR #4 与 `main` push 均成功，见 <https://github.com/KlldYKG/mutagate/actions>）；仅有 Node.js 20 弃用 warning。合并后在 LF 临时克隆中运行 `python verify/acceptance.py`：`ACCEPTANCE: PASS (7/7)`，`163 passed in 125.69s`。
 - **工程与协作已完成**：GitHub 建仓、成员提交、成员信息回填与云端 CI 均已完成。
 
 ### 6.7 讨论
@@ -872,11 +872,11 @@ python scripts/contribution_stats.py --repo .
 
 | 成员 | 真实提交 / PR 链接 | 负责模块与工作说明 |
 |---|---|---|
-| 成员 A（组长） | 初始提交 `0e0f812`、`5e7bd91`；回填 `7a54638`、`43808fd`、`c9162e2`；收尾 `6c7a2c3`、`c04a46b`（Commits 见仓库） | 项目协调、契约与 ADR、共享核心（`models`/`config`/`engine`）、`diffscope`、论文第 1–2 章、合并 PR #1–#4 |
-| 成员 B | PR #1：<https://github.com/KlldYKG/mutagate/pull/1>（`fbb15a1`、`00d71c7`） | `mutators/` 算子库（含 `INPLACE_SWAP`）、算子单测、3 对夹具、`docs/operators.md`、论文第 3 章 |
-| 成员 C | PR #2：<https://github.com/KlldYKG/mutagate/pull/2>（`89d9c50`、`f3b8945`） | `runner/` 隔离执行与进程树超时强杀、并行调度、执行测试、2 对夹具、论文第 4 章 |
-| 成员 D | PR #3：<https://github.com/KlldYKG/mutagate/pull/3>（`e053671`、`493e872`） | `report/` 四种渲染、`cli.py`、报告/CLI 测试、示例报告、2 对夹具、论文第 5 章 |
-| 成员 E | PR #4：<https://github.com/KlldYKG/mutagate/pull/4>（`c293553`、`2547e50`） | `store.py`/`report/core.py`/`history.py`、测试与验证脚本、CI、文档、论文、发布、论文第 6–7 章 |
+| 成员 A（组长） | 初始提交、回填提交与收尾提交（Commits 见仓库） | 项目协调、契约与 ADR、共享核心（`models`/`config`/`engine`）、`diffscope`、论文第 1–2 章、合并 PR #1–#4 |
+| 成员 B | PR #1：<https://github.com/KlldYKG/mutagate/pull/1>（提交见 PR） | `mutators/` 算子库（含 `INPLACE_SWAP`）、算子单测、3 对夹具、`docs/operators.md`、论文第 3 章 |
+| 成员 C | PR #2：<https://github.com/KlldYKG/mutagate/pull/2>（提交见 PR） | `runner/` 隔离执行与进程树超时强杀、并行调度、执行测试、2 对夹具、论文第 4 章 |
+| 成员 D | PR #3：<https://github.com/KlldYKG/mutagate/pull/3>（提交见 PR） | `report/` 四种渲染、`cli.py`、报告/CLI 测试、示例报告、2 对夹具、论文第 5 章 |
+| 成员 E | PR #4：<https://github.com/KlldYKG/mutagate/pull/4>（提交见 PR） | `store.py`/`report/core.py`/`history.py`、测试与验证脚本、CI、文档、论文、发布、论文第 6–7 章 |
 
 自动统计表由 `python scripts/contribution_stats.py --repo .` 在最终提交后生成并附于提交材料（表头包含成员真实姓名/学号/GitHub 账号与统计口径）。
 

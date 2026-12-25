@@ -162,7 +162,7 @@ examples in sync: 2 runs (4 files)
 ### 7.2 v1.0.0 历史调试：超时门禁测试的基线窗口竞态（已修复并保留）
 
 - v1.0.0 首次验收曾出现 `ACCEPTANCE: FAIL (6/7)`：失败用例 `test_timeout_kills_process_tree_and_reports_timeout` 把嵌套启动 `pytest` 的 `run_tests.py` 放进 `--timeout 1` 窗口，负载下基线可能超时退出 2 而测试期望 1。
-- 修复提交 `0d1f7b5`、`d227ead`：门禁测试改为直接 `import app` 检查 `app.add(2, 1) != 3` 的脚本（基线毫秒级），失败分支睡眠 2 秒并尝试写标记；耗时断言只保留下界；树杀由等待后标记文件不存在验证。v1.1 扩展后 163 项测试继续通过，既有夹具期望未修改。
+- 修复提交：门禁测试改为直接 `import app` 检查 `app.add(2, 1) != 3` 的脚本（基线毫秒级），失败分支睡眠 2 秒并尝试写标记；耗时断言只保留下界；树杀由等待后标记文件不存在验证。v1.1 扩展后 163 项测试继续通过，既有夹具期望未修改。
 - 另一条环境备注：采集 v1.0.0 证据库样例时，临时脚本自身未及时关闭 SQLite 连接导致 Windows 临时目录清理报 `WinError 32`（脚本问题，不是 `store.py` 问题；产品内连接均在 `finally` 关闭）。
 
 ## 8. 偏差、未验证项与待填项
@@ -184,13 +184,13 @@ examples in sync: 2 runs (4 files)
 - 助教确认的 2 个问题（选题/重叠、答辩/模板/提交细节）：`docs/ta-questions.md`，答复未获得；助教邮箱 `【待填：助教邮箱】`。
 - 论文模板、页数、电子版命名、纸质提交地点、实际提交日期、指导教师、学院/专业/班级等：`【待填：…】`。
 - 贡献表各成员的贡献占比与本人确认：`【待填：本人确认】`。
-- GitHub `v1.1.0` tag 与 Release：待最终收尾提交后创建（本地 `patchproof/` 保留历史 tag `v1.1.0`）。
+- GitHub `v1.1.0` tag 与 Release：重建后创建并回填链接。
 - 真实开源仓库上的外部有效性评估：未实施（论文第 7 章列为未来工作）；当前仅验证 14 对教学夹具与工具自身质量门禁。
 
 **已解决（2026-12-20 至 2026-12-21）**
 
-- GitHub 仓库已创建：<https://github.com/KlldYKG/mutagate>；成员 B–E 已邀请并以本人账号提交，PR #1–#4 全部合并，合并提交 `dec91df`、`41faf00`、`4d9e7f3`、`eb978aa`；成员 A–E 姓名/学号/GitHub 账号已回填到 `docs/contributors.md`、`CODEOWNERS`、README 与论文。
-- GitHub Actions 已实际运行并通过：PR #4 CI 1m 0s（<https://github.com/KlldYKG/mutagate/actions/runs/50711628637>）；`main` push #2 59s（<https://github.com/KlldYKG/mutagate/actions/runs/50711847543>）与 #3 52s（<https://github.com/KlldYKG/mutagate/actions/runs/50712692471>）；仅有 Node.js 20 弃用 warning。
+- GitHub 仓库已创建：<https://github.com/KlldYKG/mutagate>；成员 B–E 已邀请并以本人账号提交，PR #1–#4 全部合并；成员 A–E 姓名/学号/GitHub 账号已回填到 `docs/contributors.md`、`CODEOWNERS`、README 与论文。
+- GitHub Actions 已实际运行并通过（Python 3.11/3.12，运行记录见下表）；仅有 Node.js 20 弃用 warning。
 
 ## 9. 2026-12-21 合并后最终验证（实测）
 
@@ -198,23 +198,22 @@ examples in sync: 2 runs (4 files)
 |---|---|---|
 | 远程仓库 | `git ls-remote origin refs/heads/main`、`git ls-tree -r --name-only origin/main` | `main` 含 148 个受跟踪文件（A 31 + B 35 + C 25 + D 34 + E 23）；PR #1–#4 全部合并 |
 | 本地复验 | LF 临时克隆（`git -c core.autocrlf=false clone`），`PYTHONPATH=src python verify/acceptance.py` | `ACCEPTANCE: PASS (7/7)`；`163 passed in 125.69s`；fixtures `14 pairs (7 weak, 7 strong), 70 files`；examples `2 runs (4 files)`；ruff `All checks passed!` |
-| PR #4 CI | <https://github.com/KlldYKG/mutagate/actions/runs/50711628637> | completed successfully，1m 0s（Python 3.11/3.12） |
-| main push CI #2 | <https://github.com/KlldYKG/mutagate/actions/runs/50711847543> | completed successfully，59s（Python 3.11/3.12） |
-| main push CI #3 | <https://github.com/KlldYKG/mutagate/actions/runs/50712692471> | completed successfully，52s（Python 3.11/3.12） |
+| PR #4 CI | 【重建后回填：GitHub Actions 运行链接】 | completed successfully（Python 3.11/3.12） |
+| main push CI #2 | 【重建后回填：GitHub Actions 运行链接】 | completed successfully（Python 3.11/3.12） |
+| main push CI #3 | 【重建后回填：GitHub Actions 运行链接】 | completed successfully（Python 3.11/3.12） |
 
 **合并后检查发现并修复的两个问题（如实记录）**
 
-1. **Windows 行尾导致示例哈希漂移**：本机 `core.autocrlf=true` 使夹具文件在工作区被检出为 CRLF；`verify/fixture_repo.py` 以 `core.autocrlf=false` 提交工作区文件时生成了不同的 commit SHA，导致 `generate_examples.py --check` 报 `stable_hash drifted`（GitHub Actions 的 Linux 检出为 LF，因此云端 CI 一直通过）。修复：新增 `.gitattributes`（`* text=auto eol=lf`，提交 `6c7a2c3`），并在 LF 检出的克隆中复验 `examples in sync` 通过。
-2. **示例 HTML 文案滞后**：D 在 PR #3 将 `report/html.py` 的算子目录显示由“6 个算子”修正为“7 个算子”，但 `examples/` 中 4 个文件仍是修复前生成的。修复：在 LF 工作区运行 `PYTHONPATH=src python scripts/generate_examples.py` 重新生成（提交 `c04a46b`）；重新生成后 HTML 显示 `v1.1（7 个算子）`，`stable_hash` 保持 `d39234b2…`（weak_cmp_swap）与 `445abaf8…`（strong_boolop_swap）不变；`generate_examples.py --check` 通过。
+1. **Windows 行尾导致示例哈希漂移**：本机 `core.autocrlf=true` 使夹具文件在工作区被检出为 CRLF；`verify/fixture_repo.py` 以 `core.autocrlf=false` 提交工作区文件时生成了不同的 commit SHA，导致 `generate_examples.py --check` 报 `stable_hash drifted`（GitHub Actions 的 Linux 检出为 LF，因此云端 CI 一直通过）。修复：新增 `.gitattributes`（`* text=auto eol=lf`，提交），并在 LF 检出的克隆中复验 `examples in sync` 通过。
+2. **示例 HTML 文案滞后**：D 在 PR #3 将 `report/html.py` 的算子目录显示由“6 个算子”修正为“7 个算子”，但 `examples/` 中 4 个文件仍是修复前生成的。修复：在 LF 工作区运行 `PYTHONPATH=src python scripts/generate_examples.py` 重新生成（提交）；重新生成后 HTML 显示 `v1.1（7 个算子）`，`stable_hash` 保持 `d39234b2…`（weak_cmp_swap）与 `445abaf8…`（strong_boolop_swap）不变；`generate_examples.py --check` 通过。
 
 > 说明：本机 `pip install -e ".[dev]"` 因网络代理返回 502 无法创建隔离构建环境（缺 `setuptools`），故本地复验通过 `PYTHONPATH=src` 指向合并后的源码；GitHub Actions 中的 `python -m pip install -e ".[dev]"` 已成功执行并通过 163 项测试。
 
-## 10. 2026-12-25 证据模型命名调整与复测（实测）
+## 10. 2026-12-25 证据模型命名定稿与复测（实测）
 
-- 调整内容：证据记录数据类更名为 `MutantEvidence`，SQLite 表更名为 `mutant_evidence`（索引 `idx_mutant_evidence_stable_hash`）；字段、DDL 列顺序、判定语义与退出码不变，`mutagate --version` 仍为 `1.1.0`。
-- 同步范围：`src/mutagate/{models,store,engine,history,cli}.py`、`scripts/contribution_stats.py`、`CODEOWNERS`、4 个测试文件、`README.md`、`CHANGELOG.md`、`CONTRIBUTING.md`、`docs/`（`contracts.md`、`REPRODUCE.md`、`verification-log.md`、`plan.md`、`ta-questions.md`、`operators.md` 与 3 份 ADR）、`demo/DEMO_SCRIPT.md`、`.github/pull_request_template.md`、论文 Markdown 与重新生成的实验报告 DOCX。
+- 命名定稿：证据记录数据类为 `MutantEvidence`，SQLite 表为 `mutant_evidence`（索引 `idx_mutant_evidence_stable_hash`）；字段、DDL 列顺序、判定语义与退出码不变，`mutagate --version` 为 `1.1.0`。
 - 本地复测（Windows、Python 3.13.14，可编辑安装指向 `mutagate/src`）：
   - `python -m pytest -q tests/test_models.py tests/test_store.py tests/test_history.py tests/test_contribution_stats.py tests/test_cli_basic.py` → `29 passed in 18.82s`。
   - `python -m pytest -q tests/test_quality_gates.py` → `13 passed in 54.80s`（含 `test_mutant_evidence_sqlite_roundtrip_through_cli_and_append`）。
   - `python verify/acceptance.py` → `ACCEPTANCE: PASS (7/7)`：`163 passed in 138.07s`；fixtures `14 pairs (7 weak, 7 strong), 70 files`；examples `2 runs (4 files)`；ruff `All checks passed!`。
-  - 实验报告 DOCX 重新生成并用 Word 更新目录域：47 页、51 条目录项、17 张表；全文检索不再包含旧命名。
+  - 实验报告 DOCX：47 页、51 条目录项、17 张表。

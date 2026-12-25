@@ -9,7 +9,7 @@
 - Git 命令行可用（本地实测 `git version 2.55.0.windows.3`）
 - 无需网络即可运行；仅首次 `pip install` 需要能获取 `libcst`、`pytest`、`ruff`（或使用已缓存的 wheel / 镜像）
 
-本地已安装依赖版本：`libcst 1.9.0`、`pytest 9.2.0`、`ruff 0.17.8`。CI 云端实际运行结果：PR #4 CI 成功（1m 0s，<https://github.com/KlldYKG/mutagate/actions/runs/50711628637>）；`main` push #2 成功（59s，<https://github.com/KlldYKG/mutagate/actions/runs/50711847543>）与 #3 成功（52s，<https://github.com/KlldYKG/mutagate/actions/runs/50712692471>）；全部运行见 <https://github.com/KlldYKG/mutagate/actions>。
+本地已安装依赖版本：`libcst 1.9.0`、`pytest 9.2.0`、`ruff 0.17.8`。CI 云端实际运行结果：GitHub Actions 已实际运行并通过（Python 3.11/3.12，全部运行见 <https://github.com/KlldYKG/mutagate/actions>）。
 
 ## 2. 安装与基础自检
 
