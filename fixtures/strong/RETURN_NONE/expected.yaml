@@ -1,0 +1,14 @@
+fixture: "strong/RETURN_NONE"
+operator_id: "RETURN_NONE"
+strength: "strong"
+description: "head 更新为断言返回传入的名字；return None 变异被断言捕获"
+expected_exit_code: 0
+expected_all_killed: true
+expected_mutants:
+  - operator_id: "RETURN_NONE"
+    file: "app.py"
+    line: 2
+    col: 5
+    original: "return name"
+    mutated: "return None"
+    verdict: "KILLED"

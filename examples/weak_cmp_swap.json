@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "tool_version": "1.1.0",
+  "operator_catalog_version": "1.1",
+  "base_sha": "a813ca7c197eb41a08b3b5e79e782eaf12b9e57e",
+  "head_sha": "13c874da93f1c43014c58aa4b389485c3d240736",
+  "test_cmd": "{python} -m pytest -q",
+  "baseline": {
+    "passed": true,
+    "exit_code": 0,
+    "duration_ms": 693,
+    "timed_out": false
+  },
+  "sampling": {
+    "total_candidates": 1,
+    "selected": 1,
+    "max_mutants": 50,
+    "seed": 0,
+    "sampled": false
+  },
+  "mutants": [
+    {
+      "id": "CMP_SWAP@app.py:2:19#f8683f9a",
+      "file": "app.py",
+      "line": 2,
+      "col": 19,
+      "operator_id": "CMP_SWAP",
+      "original": ">=",
+      "mutated": ">",
+      "verdict": "SURVIVED",
+      "duration_ms": 677,
+      "reason": "test command exited with code 0"
+    }
+  ],
+  "summary": {
+    "total": 1,
+    "killed": 0,
+    "survived": 1,
+    "timeout": 0,
+    "error": 0,
+    "score": 0.0
+  },
+  "conclusion": "FAIL",
+  "advisory": false,
+  "stable_hash": "d39234b2eca19550f8c9a2265853dc7f2e4b8ef0f5208e4d178c4ef54b62f3b5"
+}

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mutagate 补丁证验报告 · FAIL</title>
+<style>
+:root {
+  --bg: #f4f1ea;
+  --card: #fffdf8;
+  --card-strong: #ffffff;
+  --ink: #17222d;
+  --muted: #617181;
+  --line: #e3dccf;
+  --soft: #f7f3eb;
+  --accent: #0f6b63;
+  --accent-soft: #dff2ee;
+  --killed: #0f766e;
+  --survived: #c2410c;
+  --survived-soft: #fff0e6;
+  --timeout: #b45309;
+  --timeout-soft: #fef3c7;
+  --error: #6b7280;
+  --error-soft: #eef0f3;
+  --shadow: 0 18px 44px rgba(34, 45, 58, 0.08);
+  --radius: 18px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e141a;
+    --card: #151e27;
+    --card-strong: #19242f;
+    --ink: #edf2f7;
+    --muted: #9aaabc;
+    --line: #2a3947;
+    --soft: #111a22;
+    --accent: #38b2a3;
+    --accent-soft: #14312f;
+    --killed: #2dd4bf;
+    --survived: #fb923c;
+    --survived-soft: #35231a;
+    --timeout: #fbbf24;
+    --timeout-soft: #352c16;
+    --error: #9ca3af;
+    --error-soft: #232d38;
+    --shadow: 0 18px 44px rgba(0, 0, 0, 0.32);
+  }
+}
+* { box-sizing: border-box; }
+html { color-scheme: light dark; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: ui-sans-serif, -apple-system, "Segoe UI", "Microsoft YaHei",
+    "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  line-height: 1.6; -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 28px 20px 56px; }
+.hero {
+  background: var(--card-strong); border: 1px solid var(--line);
+  border-radius: 26px; padding: 30px 34px; box-shadow: var(--shadow);
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 5px;
+  background: linear-gradient(90deg, var(--accent), #d9a441 55%, var(--survived));
+}
+.brand-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
+.brand {
+  font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--accent); background: var(--accent-soft); padding: 5px 10px; border-radius: 999px;
+}
+.chip {
+  font-size: 12px; color: var(--muted); border: 1px solid var(--line);
+  padding: 4px 9px; border-radius: 999px; background: var(--soft);
+}
+.chip.advisory { color: var(--timeout); border-color: var(--timeout); background: var(--timeout-soft); }
+.hero h1 { margin: 0 0 6px; font-size: clamp(28px, 4.4vw, 44px); line-height: 1.18; letter-spacing: -.02em; }
+.hero .lead { margin: 0 0 22px; color: var(--muted); font-size: 16px; max-width: 760px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 24px; align-items: center; }
+.meta-list { display: grid; gap: 9px; margin: 0; }
+.meta-row { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; align-items: baseline; }
+.meta-row dt { color: var(--muted); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+.meta-row dd { margin: 0; overflow-wrap: anywhere; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+.hero .meta-row dd { font-size: 13px; }
+.donut-wrap { display: flex; justify-content: center; }
+.donut { width: 190px; height: 190px; }
+.donut-seg { stroke-linecap: butt; }
+.seg-killed { stroke: var(--killed); }
+.seg-survived { stroke: var(--survived); }
+.seg-timeout { stroke: var(--timeout); }
+.seg-error { stroke: var(--error); }
+.donut-empty { stroke: var(--line); }
+.donut-value { fill: var(--ink); font-size: 28px; font-weight: 800; font-family: inherit; }
+.donut-caption { fill: var(--muted); font-size: 11px; font-family: inherit; }
+.stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 18px 0 0; }
+.stat {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 14px 16px;
+}
+.stat .label { color: var(--muted); font-size: 12px; letter-spacing: .05em; }
+.stat .value { font-size: 26px; font-weight: 800; line-height: 1.2; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.stat.killed .value { color: var(--killed); }
+.stat.survived .value { color: var(--survived); }
+.stat.timeout .value { color: var(--timeout); }
+.stat.error .value { color: var(--error); }
+.panel {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 24px 26px; margin-top: 18px; box-shadow: 0 8px 22px rgba(34, 45, 58, 0.04);
+}
+.panel h2 { margin: 0 0 8px; font-size: 21px; display: flex; align-items: center; gap: 10px; letter-spacing: -.01em; }
+.section-no {
+  font-size: 11px; letter-spacing: .08em; color: var(--accent); background: var(--accent-soft);
+  padding: 3px 7px; border-radius: 7px; font-weight: 800;
+}
+.section-lead { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+.gaps-panel { border-color: color-mix(in srgb, var(--survived) 35%, var(--line)); }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--card-strong); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th {
+  text-align: left; font-size: 11px; letter-spacing: .07em; text-transform: uppercase;
+  color: var(--muted); background: var(--soft); padding: 10px 12px; border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+td { padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+td.id { font-size: 12px; overflow-wrap: anywhere; min-width: 220px; }
+td.change { white-space: normal; min-width: 120px; overflow-wrap: anywhere; }
+td.reason { color: var(--muted); min-width: 180px; overflow-wrap: anywhere; }
+td.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+td.empty, .empty-note { color: var(--muted); padding: 16px 12px; text-align: center; }
+.empty-note { margin: 0; padding: 14px; border: 1px dashed var(--line); border-radius: 12px; background: var(--soft); text-align: left; }
+.arrow { color: var(--accent); font-weight: 700; }
+.badge {
+  display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px;
+  font-weight: 800; letter-spacing: .04em; white-space: nowrap;
+}
+.badge-killed { background: var(--accent-soft); color: var(--killed); }
+.badge-survived { background: var(--survived-soft); color: var(--survived); }
+.badge-timeout { background: var(--timeout-soft); color: var(--timeout); }
+.badge-error { background: var(--error-soft); color: var(--error); }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; color: var(--muted); font-size: 12px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.dot.killed { background: var(--killed); }
+.dot.survived { background: var(--survived); }
+.dot.timeout { background: var(--timeout); }
+.dot.error { background: var(--error); }
+.code-block {
+  margin: 0; padding: 14px 16px; border-radius: 12px; background: #101a22; color: #dce8f2;
+  border: 1px solid #243544; overflow-x: auto; font-size: 12.5px; line-height: 1.55;
+}
+.code-block code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.reproduce-note { color: var(--muted); font-size: 13px; margin: 10px 0 0; }
+.notes { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13px; }
+.notes li + li { margin-top: 6px; }
+.kv-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 20px; margin: 0; }
+.kv-grid div { min-width: 0; }
+.kv-grid dt { color: var(--muted); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+.kv-grid dd { margin: 2px 0 0; font-size: 13px; overflow-wrap: anywhere; }
+footer { text-align: center; color: var(--muted); font-size: 12px; padding-top: 26px; }
+@media (max-width: 880px) {
+  .hero { padding: 24px 20px; }
+  .hero-grid { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kv-grid { grid-template-columns: 1fr 1fr; }
+  .panel { padding: 18px 16px; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+<header class="hero">
+<div class="brand-row">
+<span class="brand">Mutagate · 补丁证验</span>
+<span class="chip">schema 1.0</span>
+<span class="chip">catalog v1.1</span>
+<span class="chip">tool 1.1.0</span>
+
+</div>
+<h1>发现证据缺口：1 个</h1>
+<p class="lead">有变异体存活：测试通过，但未能发现这处改动。</p>
+<div class="hero-grid">
+<div>
+<dl class="meta-list">
+<div class="meta-row"><dt>结论</dt><dd><strong>FAIL</strong></dd></div>
+<div class="meta-row"><dt>Base</dt><dd class="mono" title="a813ca7c197eb41a08b3b5e79e782eaf12b9e57e">a813ca7c197eb41a08b3b5e79e782eaf12b9e57e</dd></div>
+<div class="meta-row"><dt>Head</dt><dd class="mono" title="13c874da93f1c43014c58aa4b389485c3d240736">13c874da93f1c43014c58aa4b389485c3d240736</dd></div>
+<div class="meta-row"><dt>测试命令</dt><dd class="mono">{python} -m pytest -q</dd></div>
+<div class="meta-row"><dt>Stable hash</dt><dd class="mono">d39234b2eca19550f8c9a2265853dc7f2e4b8ef0f5208e4d178c4ef54b62f3b5</dd></div>
+</dl>
+</div>
+<div class="donut-wrap">
+<svg class="donut" viewBox="0 0 160 160" role="img" aria-label="变异体判定分布"><circle cx="80" cy="80" r="52" fill="none" stroke-width="16" class="donut-seg seg-survived" stroke-dasharray="326.73 0.00" stroke-dashoffset="-0.00" transform="rotate(-90 80 80)" /><text x="80" y="76" text-anchor="middle" class="donut-value">0%</text><text x="80" y="98" text-anchor="middle" class="donut-caption">0/1 杀死</text></svg>
+</div>
+</div>
+<div class="stats">
+<div class="stat"><div class="label">变异体总数</div><div class="value">1</div></div>
+<div class="stat killed"><div class="label">KILLED 已捕获</div><div class="value">0</div></div>
+<div class="stat survived"><div class="label">SURVIVED 缺口</div><div class="value">1</div></div>
+<div class="stat timeout"><div class="label">TIMEOUT 超时</div><div class="value">0</div></div>
+<div class="stat error"><div class="label">ERROR 错误</div><div class="value">0</div></div>
+</div>
+<div class="legend">
+<span><i class="dot killed"></i>KILLED</span>
+<span><i class="dot survived"></i>SURVIVED</span>
+<span><i class="dot timeout"></i>TIMEOUT</span>
+<span><i class="dot error"></i>ERROR</span>
+<span>score = 0.0%（killed / total）</span>
+</div>
+</header>
+<section class="panel gaps-panel">
+<h2><span class="section-no">01</span>证据缺口</h2>
+<p class="section-lead">以下变异体存活：代码被改坏了，但测试命令仍以 0 退出。SURVIVED 不必然等于缺陷（可能是等价变异体），但都是需要人工复核的证据缺口。</p>
+<div class="table-wrap"><table class="gap-table"><thead><tr><th>变异体 ID</th><th>位置</th><th>算子</th><th>变异</th><th>原因</th></tr></thead><tbody><tr><td class="mono id">CMP_SWAP@app.py:2:19#f8683f9a</td><td class="mono">app.py:2:19</td><td class="mono">CMP_SWAP</td><td class="mono change">&gt;= <span class="arrow">→</span> &gt;</td><td class="reason">test command exited with code 0</td></tr></tbody></table></div>
+</section>
+<section class="panel">
+<h2><span class="section-no">02</span>全部变异体</h2>
+<p class="section-lead">共 1 个变异体，按位置稳定排序；每个变异体只在隔离副本中改动一处。</p>
+<div class="table-wrap"><table><thead><tr><th>判定</th><th>变异体 ID</th><th>位置</th><th>算子</th><th>变异</th><th>耗时</th><th>原因</th></tr></thead><tbody>
+<tr><td><span class="badge badge-survived">SURVIVED · 存活</span></td><td class="mono id">CMP_SWAP@app.py:2:19#f8683f9a</td><td class="mono">app.py:2:19</td><td class="mono">CMP_SWAP</td><td class="mono change">&gt;= <span class="arrow">→</span> &gt;</td><td class="num">637 ms</td><td class="reason">test command exited with code 0</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="panel">
+<h2><span class="section-no">04</span>复现命令与运行上下文</h2>
+<pre class="code-block"><code>mutagate check --repo . --base a813ca7c197eb41a08b3b5e79e782eaf12b9e57e --head 13c874da93f1c43014c58aa4b389485c3d240736 --test-cmd &quot;{python} -m pytest -q&quot; --seed 0 --max-mutants 50</code></pre>
+<p class="reproduce-note">在仓库根目录执行（若存在 mutagate.toml 请保留同一配置）；复现时请确保 base/head 提交对象可解析。stable_hash 不包含耗时与时间戳，可用于确定性比对。</p>
+<dl class="kv-grid" style="margin-top:16px">
+<div><dt>基线</dt><dd>通过 · 退出码 0 · 660 ms</dd></div>
+<div><dt>抽样</dt><dd>sampled=false（否） · 1/1 · seed 0 · 上限 50</dd></div>
+<div><dt>算子目录</dt><dd>v1.1（7 个算子）</dd></div>
+</dl>
+</section>
+<section class="panel">
+<h2><span class="section-no">05</span>判读说明</h2>
+<ul class="notes">
+<li><strong>KILLED</strong> 表示变异后测试命令以非 0 退出，包含断言失败与运行期异常；它证明测试能察觉改动，不保证断言精确。</li>
+<li><strong>SURVIVED</strong> 表示测试仍通过，是证据缺口；可能是等价变异体、死代码或测试盲区，必须人工复核。</li>
+<li><strong>TIMEOUT / ERROR</strong> 表示证据不完整：前者是测试命令超过单变异体超时并被强杀，后者是快照/应用变异/启动失败。</li>
+<li>本报告为单文件离线 HTML，内联 CSS 与 SVG，不包含脚本、外部资源或网络请求；不输出大段源码与完整测试日志。</li>
+</ul>
+</section>
+</main>
+<footer>Mutagate 1.1.0 · 补丁级定向变异证据 · stable_hash d39234b2eca19550…</footer>
+</body>
+</html>

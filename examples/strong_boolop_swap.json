@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "tool_version": "1.1.0",
+  "operator_catalog_version": "1.1",
+  "base_sha": "934f7e2ac5c2e64750882107556631c97b42e838",
+  "head_sha": "94bc59e2a338ddfe1ccbd01652ae13a69b7c11ed",
+  "test_cmd": "{python} -m pytest -q",
+  "baseline": {
+    "passed": true,
+    "exit_code": 0,
+    "duration_ms": 655,
+    "timed_out": false
+  },
+  "sampling": {
+    "total_candidates": 1,
+    "selected": 1,
+    "max_mutants": 50,
+    "seed": 0,
+    "sampled": false
+  },
+  "mutants": [
+    {
+      "id": "BOOLOP_SWAP@app.py:2:26#e7a74091",
+      "file": "app.py",
+      "line": 2,
+      "col": 26,
+      "operator_id": "BOOLOP_SWAP",
+      "original": "and",
+      "mutated": "or",
+      "verdict": "KILLED",
+      "duration_ms": 724,
+      "reason": "test command failed with exit code 1"
+    }
+  ],
+  "summary": {
+    "total": 1,
+    "killed": 1,
+    "survived": 0,
+    "timeout": 0,
+    "error": 0,
+    "score": 1.0
+  },
+  "conclusion": "PASS",
+  "advisory": false,
+  "stable_hash": "445abaf80c3527098ce8a85f9e10f4f6bed9b0fdc0796be75da880dd01d2fd06"
+}

@@ -1,0 +1,14 @@
+fixture: "weak/COND_NEGATE"
+operator_id: "COND_NEGATE"
+strength: "weak"
+description: "弱测试只断言结果非 None；条件取反后返回值反转但测试仍通过"
+expected_exit_code: 1
+expected_all_killed: false
+expected_mutants:
+  - operator_id: "COND_NEGATE"
+    file: "app.py"
+    line: 3
+    col: 8
+    original: "is_verified"
+    mutated: "not (is_verified)"
+    verdict: "SURVIVED"
