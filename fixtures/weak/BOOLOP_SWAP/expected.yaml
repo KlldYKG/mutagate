@@ -1,0 +1,14 @@
+fixture: "weak/BOOLOP_SWAP"
+operator_id: "BOOLOP_SWAP"
+strength: "weak"
+description: "弱测试只覆盖 (True, True)；and 变异为 or 后在 (True, False) 上错误放行但测试仍通过"
+expected_exit_code: 1
+expected_all_killed: false
+expected_mutants:
+  - operator_id: "BOOLOP_SWAP"
+    file: "app.py"
+    line: 2
+    col: 26
+    original: "and"
+    mutated: "or"
+    verdict: "SURVIVED"

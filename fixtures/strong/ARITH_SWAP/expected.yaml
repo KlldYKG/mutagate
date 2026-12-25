@@ -1,0 +1,14 @@
+fixture: "strong/ARITH_SWAP"
+operator_id: "ARITH_SWAP"
+strength: "strong"
+description: "head 更新为 fee=5 的断言；- 变异改变结果并被断言捕获"
+expected_exit_code: 0
+expected_all_killed: true
+expected_mutants:
+  - operator_id: "ARITH_SWAP"
+    file: "app.py"
+    line: 2
+    col: 20
+    original: "+"
+    mutated: "-"
+    verdict: "KILLED"

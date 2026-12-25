@@ -1,0 +1,14 @@
+fixture: "strong/BOOLOP_SWAP"
+operator_id: "BOOLOP_SWAP"
+strength: "strong"
+description: "head 更新为与规则匹配的真值表断言；or 变异被 (True, False) 用例捕获"
+expected_exit_code: 0
+expected_all_killed: true
+expected_mutants:
+  - operator_id: "BOOLOP_SWAP"
+    file: "app.py"
+    line: 2
+    col: 26
+    original: "and"
+    mutated: "or"
+    verdict: "KILLED"
