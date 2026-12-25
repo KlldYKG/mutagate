@@ -1,0 +1,14 @@
+fixture: "weak/ARITH_SWAP"
+operator_id: "ARITH_SWAP"
+strength: "weak"
+description: "弱测试只用 fee=0，+ 与 - 结果相同；变异为 - 后测试仍通过"
+expected_exit_code: 1
+expected_all_killed: false
+expected_mutants:
+  - operator_id: "ARITH_SWAP"
+    file: "app.py"
+    line: 2
+    col: 20
+    original: "+"
+    mutated: "-"
+    verdict: "SURVIVED"
