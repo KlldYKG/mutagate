@@ -1,0 +1,14 @@
+fixture: "strong/CMP_SWAP"
+operator_id: "CMP_SWAP"
+strength: "strong"
+description: "head 同步更新边界测试，覆盖 18 岁通过、17 岁拒绝；> 变异被断言捕获"
+expected_exit_code: 0
+expected_all_killed: true
+expected_mutants:
+  - operator_id: "CMP_SWAP"
+    file: "app.py"
+    line: 2
+    col: 19
+    original: ">="
+    mutated: ">"
+    verdict: "KILLED"

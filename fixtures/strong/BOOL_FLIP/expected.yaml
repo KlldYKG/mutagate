@@ -1,0 +1,14 @@
+fixture: "strong/BOOL_FLIP"
+operator_id: "BOOL_FLIP"
+strength: "strong"
+description: "head 同步把测试改为断言开关为真；False 变异被断言捕获"
+expected_exit_code: 0
+expected_all_killed: true
+expected_mutants:
+  - operator_id: "BOOL_FLIP"
+    file: "app.py"
+    line: 2
+    col: 15
+    original: "True"
+    mutated: "False"
+    verdict: "KILLED"

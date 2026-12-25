@@ -1,0 +1,14 @@
+fixture: "strong/INPLACE_SWAP"
+operator_id: "INPLACE_SWAP"
+strength: "strong"
+description: "head 更新为 fee=3 的断言；-= 变异改变结果并被断言捕获"
+expected_exit_code: 0
+expected_all_killed: true
+expected_mutants:
+  - operator_id: "INPLACE_SWAP"
+    file: "app.py"
+    line: 3
+    col: 12
+    original: "+="
+    mutated: "-="
+    verdict: "KILLED"
