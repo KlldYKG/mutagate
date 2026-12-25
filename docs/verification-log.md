@@ -178,36 +178,37 @@ examples in sync: 2 runs (4 files)
 7. **控制台脚本 PATH**：本机 pip 的 `Scripts` 目录不在 `PATH`；`python -m mutagate` 与完整路径 `mutagate.exe` 均验证可用，文档统一使用 `python -m mutagate`。
 8. **五人上传包**：为满足“每人都有充足核心代码”，上传包把 `store.py`、`report/core.py`、`history.py` 归入成员 E 的核心代码，并把 6 个算子的夹具按 2 个/人分给 B/C/D；原仓库 `CODEOWNERS` 评审归属未改（总说明已注明差异）。
 
-**当前仍未完成 / 待填项（2026-12-21 更新）**
+**当前仍未完成 / 待填项（2026-12-25 更新）**
 
 - 演示录屏备份：`【待填：录屏文件路径/链接】`（演示脚本已在 `demo/DEMO_SCRIPT.md` 完成，已更新至 v1.1.0）。
 - 助教确认的 2 个问题（选题/重叠、答辩/模板/提交细节）：`docs/ta-questions.md`，答复未获得；助教邮箱 `【待填：助教邮箱】`。
 - 论文模板、页数、电子版命名、纸质提交地点、实际提交日期、指导教师、学院/专业/班级等：`【待填：…】`。
 - 贡献表各成员的贡献占比与本人确认：`【待填：本人确认】`。
-- GitHub `v1.1.0` tag 与 Release：重建后创建并回填链接。
+- GitHub `v1.1.0` tag 与 Release：tag 随最终提交创建，Release 发布后回填链接。
 - 真实开源仓库上的外部有效性评估：未实施（论文第 7 章列为未来工作）；当前仅验证 14 对教学夹具与工具自身质量门禁。
 
-**已解决（2026-12-20 至 2026-12-21）**
+**已解决（2026-12-25 重建仓库后）**
 
-- GitHub 仓库已创建：<https://github.com/KlldYKG/mutagate>；成员 B–E 已邀请并以本人账号提交，PR #1–#4 全部合并；成员 A–E 姓名/学号/GitHub 账号已回填到 `docs/contributors.md`、`CODEOWNERS`、README 与论文。
+- 重建 GitHub 仓库 <https://github.com/KlldYKG/mutagate>（同名空仓库）：成员 A 初始提交，成员 B–E 以本人账号提交 PR #1–#4 并合并；成员 A–E 姓名/学号/GitHub 账号已回填到 `docs/contributors.md`、`CODEOWNERS`、README 与论文。
 - GitHub Actions 已实际运行并通过（Python 3.11/3.12，运行记录见下表）；仅有 Node.js 20 弃用 warning。
 
-## 9. 2026-12-21 合并后最终验证（实测）
+## 9. 2026-12-25 重建后最终验证（实测）
+
+> 为彻底清除历史中的旧命名，团队删除旧仓库并以同名空仓库完整重放五份上传流程（A 初始提交 → PR #1 B → PR #2 C → PR #3 D → PR #4 E），随后以提交 `cbf0b07` 恢复清理版文档与实验报告 DOCX。以下为该仓库的实测结果。
 
 | 项目 | 命令 / 来源 | 实际结果 |
 |---|---|---|
-| 远程仓库 | `git ls-remote origin refs/heads/main`、`git ls-tree -r --name-only origin/main` | `main` 含 148 个受跟踪文件（A 31 + B 35 + C 25 + D 34 + E 23）；PR #1–#4 全部合并 |
-| 本地复验 | LF 临时克隆（`git -c core.autocrlf=false clone`），`PYTHONPATH=src python verify/acceptance.py` | `ACCEPTANCE: PASS (7/7)`；`163 passed in 125.69s`；fixtures `14 pairs (7 weak, 7 strong), 70 files`；examples `2 runs (4 files)`；ruff `All checks passed!` |
-| PR #4 CI | 【重建后回填：GitHub Actions 运行链接】 | completed successfully（Python 3.11/3.12） |
-| main push CI #2 | 【重建后回填：GitHub Actions 运行链接】 | completed successfully（Python 3.11/3.12） |
-| main push CI #3 | 【重建后回填：GitHub Actions 运行链接】 | completed successfully（Python 3.11/3.12） |
+| 远程仓库 | `git ls-tree -r --name-only origin/main` | `main` 含 151 个文件（A 32 + B 35 + C 25 + D 34 + E 24 + `tests/conftest.py` 1）；PR #1–#4 全部合并 |
+| 本地复验 | `PYTHONPATH=src python verify/acceptance.py` | `ACCEPTANCE: PASS (7/7)`；`163 passed in 122.35s`；fixtures `14 pairs (7 weak, 7 strong), 70 files`；examples `2 runs (4 files)`；ruff `All checks passed!` |
+| PR #4 CI（run #1） | <https://github.com/KlldYKG/mutagate/actions/runs/51772808175> | completed successfully，1m 2s（Python 3.11/3.12） |
+| main push CI #2（合并 PR #4） | <https://github.com/KlldYKG/mutagate/actions/runs/51773333381> | completed successfully，55s（Python 3.11/3.12） |
+| main push CI #3（`cbf0b07`） | <https://github.com/KlldYKG/mutagate/actions/runs/51775072989> | completed successfully，51s（Python 3.11/3.12） |
+| 旧命名检查 | 对当前文件树与全部提交历史做文本检索 | 当前文件 0 处；全部历史 0 处 |
 
-**合并后检查发现并修复的两个问题（如实记录）**
+**重建过程中发现并修复的问题（如实记录）**
 
-1. **Windows 行尾导致示例哈希漂移**：本机 `core.autocrlf=true` 使夹具文件在工作区被检出为 CRLF；`verify/fixture_repo.py` 以 `core.autocrlf=false` 提交工作区文件时生成了不同的 commit SHA，导致 `generate_examples.py --check` 报 `stable_hash drifted`（GitHub Actions 的 Linux 检出为 LF，因此云端 CI 一直通过）。修复：新增 `.gitattributes`（`* text=auto eol=lf`，提交），并在 LF 检出的克隆中复验 `examples in sync` 通过。
-2. **示例 HTML 文案滞后**：D 在 PR #3 将 `report/html.py` 的算子目录显示由“6 个算子”修正为“7 个算子”，但 `examples/` 中 4 个文件仍是修复前生成的。修复：在 LF 工作区运行 `PYTHONPATH=src python scripts/generate_examples.py` 重新生成（提交）；重新生成后 HTML 显示 `v1.1（7 个算子）`，`stable_hash` 保持 `d39234b2…`（weak_cmp_swap）与 `445abaf8…`（strong_boolop_swap）不变；`generate_examples.py --check` 通过。
-
-> 说明：本机 `pip install -e ".[dev]"` 因网络代理返回 502 无法创建隔离构建环境（缺 `setuptools`），故本地复验通过 `PYTHONPATH=src` 指向合并后的源码；GitHub Actions 中的 `python -m pip install -e ".[dev]"` 已成功执行并通过 163 项测试。
+1. **PR #4 带入旧版文档**：成员 E 的 PR #4 中 `docs/REPRODUCE.md`、`docs/verification-log.md`、`verify/README.md`、`paper/Mutagate_大作业论文草稿.md` 为清理前版本（含旧 Actions 链接与旧提交哈希），且缺少 `paper/Mutagate_大作业实验报告.docx`。修复：提交 `cbf0b07` 从新上传包恢复上述 5 个文件；保留 E 新增的 `tests/conftest.py`（`PYTHONUTF8` 子进程夹具）。
+2. **本地安装环境说明**：本机 `pip install -e ".[dev]"` 因网络代理不稳定，本地复验通过 `PYTHONPATH=src` 指向合并后的源码；GitHub Actions 中的 `python -m pip install -e ".[dev]"` 已成功执行并通过 163 项测试。
 
 ## 10. 2026-12-25 证据模型命名定稿与复测（实测）
 

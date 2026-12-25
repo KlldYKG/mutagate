@@ -43,4 +43,4 @@ python verify/acceptance.py
 ## 3. 边界
 
 - 本目录不修改源仓库或夹具；`acceptance.py` 只读运行命令。
-- 云端 GitHub Actions 已实际运行并通过（Python 3.11/3.12），仅有 Node.js 20 弃用 warning；`.github/workflows/ci.yml` 在 CI 上直接运行 `ruff check .` 与 `pytest -q`，不调用 `acceptance.py`（避免递归运行 pytest）。
+- 云端 GitHub Actions 已实际运行并通过（Python 3.11/3.12）：PR #4 1m 2s（<https://github.com/KlldYKG/mutagate/actions/runs/51772808175>）、`main` push 55s（<https://github.com/KlldYKG/mutagate/actions/runs/51773333381>）、文档修复提交 51s（<https://github.com/KlldYKG/mutagate/actions/runs/51775072989>），仅有 Node.js 20 弃用 warning；`.github/workflows/ci.yml` 在 CI 上直接运行 `ruff check .` 与 `pytest -q`，不调用 `acceptance.py`（避免递归运行 pytest）。

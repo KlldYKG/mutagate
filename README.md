@@ -232,7 +232,7 @@ Mutagate 将每条变异体证据建模为一个不可变数据类 `MutantEviden
 - 并行 `--jobs` 只并行变异体执行，基线仍单次顺序运行；每个变异体仍复制整棵快照，超大仓库或依赖安装耗时长的项目成本较高。
 - `history` / `compare` 依赖 `mutant_evidence` 表；零变异体运行在表中无行，无法从历史还原；`compare` 的哈希前缀在多次匹配时取写入顺序最新的一次。
 - GitHub 远端仓库已创建：<https://github.com/KlldYKG/mutagate>（成员 A 的账号 `KlldYKG`；PyPI 查询时 `mutagate` 未被占用，见 ADR-001）。
-- CI 工作流（ubuntu-latest × Python 3.11/3.12：夹具校验、`ruff check .`、`pytest -q`）已在 GitHub Actions 实际运行并通过（PR #4 与 `main` push 均成功，全部运行见 <https://github.com/KlldYKG/mutagate/actions>）。本地验证环境为 Windows + Python 3.13.14（`verify/acceptance.py` 7/7、163 passed）。
+- CI 工作流（ubuntu-latest × Python 3.11/3.12：夹具校验、`ruff check .`、`pytest -q`）已在 GitHub Actions 实际运行并通过（PR #4 1m 2s：<https://github.com/KlldYKG/mutagate/actions/runs/51772808175>；`main` push 55s：<https://github.com/KlldYKG/mutagate/actions/runs/51773333381>；文档修复提交 51s：<https://github.com/KlldYKG/mutagate/actions/runs/51775072989>；全部运行见 <https://github.com/KlldYKG/mutagate/actions>）。本地验证环境为 Windows + Python 3.13.14（`verify/acceptance.py` 7/7、163 passed）。
 
 ## 12. 质量门禁与当前验证状态
 

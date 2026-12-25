@@ -21,22 +21,22 @@
 ## 2. 初始执行说明（诚实记录）
 
 - 本仓库的初始实现、夹具、测试与文档骨架由“项目执行负责人”在 2026-12-18 按上述分工落盘（提交信息使用 `docs/plan.md` 中的计划 Issue 编号 #1–#11 等）；v1.1 扩展（ADR-003：`INPLACE_SWAP`、`--jobs`、Markdown 报告、`history`/`compare`，以及把 `store.py`、`report/core.py`、`history.py` 与 6 个算子的夹具按 2 个/人分配）于 2026-12-19 落盘，目的是让五个人都拥有充足的产品核心代码，而非只做文档/测试。
-- 本地 Git 提交者身份为当前环境配置的 Git 用户，**不代表**成员 A–E 的真实个人贡献。2026-12-20 至 2026-12-21 的 GitHub 协作记录如下：
+- 本地 Git 提交者身份为当前环境配置的 Git 用户，**不代表**成员 A–E 的真实个人贡献。2026-12-25 重建仓库后的 GitHub 协作记录如下：
   1. 组长 `KlldYKG` 创建公开仓库 <https://github.com/KlldYKG/mutagate> 并邀请 B–E（`KLLDzs`、`Holy-Vivian`、`tteok11`、`klldlhm`）；`CODEOWNERS`、`docs/contributors.md`、`README.md` 已替换为真实成员信息。
-  2. 成员 A 推送 31 个文件（初始提交），并完成 URL/成员信息回填。
-  3. 成员 B–E 以各自 GitHub 账号提交并合并：PR #1（B）、PR #2（C）、PR #3（D）、PR #4（E）；合并提交保留原始作者与提交信息。
-  4. 合并后验收 `ACCEPTANCE: PASS (7/7)`（163 passed）；CI 在 PR #4 与 `main` push 上均成功；收尾提交（`.gitattributes` 强制 LF）并按 7 算子重新生成示例。
+  2. 成员 A 推送 32 个文件（初始提交 `4070b15`、`3cd5405`）。
+  3. 成员 B–E 以各自 GitHub 账号提交并合并（保留原始作者）：PR #1（B：`44ffaa5`、`ebc9742`，合并 `6d91606`）、PR #2（C：`ebdcce4`、`6c28d86`，合并 `5999668`）、PR #3（D：`14a4e1e`、`c150123`，合并 `d14911a`）、PR #4（E：`c906a58`，合并 `b960526`）。
+  4. 文档修复提交 `cbf0b07` 恢复 4 个清理版文档与实验报告 DOCX；合并后验收 `ACCEPTANCE: PASS (7/7)`（163 passed）；CI 在新仓库 `main` 上通过（3 次运行均成功）。
   5. 重新运行 `python scripts/contribution_stats.py --repo .` 的统计结果见论文附录 B；贡献表本人确认仍由各成员在提交前确认。
 
 ## 3. 贡献表模板（论文附录 / 课程提交用）
 
 | 成员 | 姓名 / 学号 | 主要提交或 PR（链接/哈希） | 贡献说明 | 本人确认 |
 |---|---|---|---|---|
-| 成员 A（组长） | `于凯歌 / 20242081467` | 初始提交、回填提交与收尾提交（Commits 见仓库） | 项目协调、契约与 ADR、共享核心（`models`/`config`/`engine`）、`diffscope`、论文第 1–2 章、合并 PR #1–#4 | `【待填：本人确认】` |
-| 成员 B | `边傲然 / 20242081646` | PR #1：<https://github.com/KlldYKG/mutagate/pull/1>（提交见 PR） | `mutators/` 算子库（含 `INPLACE_SWAP`）、算子单测、3 对夹具、`docs/operators.md`、论文第 3 章 | `【待填：本人确认】` |
-| 成员 C | `曾彦瑾 / 20242081483` | PR #2：<https://github.com/KlldYKG/mutagate/pull/2>（提交见 PR） | `runner/` 隔离执行、进程树超时强杀、并行调度、执行测试、2 对夹具、论文第 4 章 | `【待填：本人确认】` |
-| 成员 D | `黄天恩 / 20232241039` | PR #3：<https://github.com/KlldYKG/mutagate/pull/3>（提交见 PR） | `report/` 四种渲染、`cli.py`、报告/CLI 测试、示例报告、2 对夹具、论文第 5 章 | `【待填：本人确认】` |
-| 成员 E | `梁贺铭 / 20242081280` | PR #4：<https://github.com/KlldYKG/mutagate/pull/4>（提交见 PR） | `store.py`/`report/core.py`/`history.py`、测试与验证脚本、CI、文档、论文草稿、演示脚本、发布 | `【待填：本人确认】` |
+| 成员 A（组长） | `于凯歌 / 20242081467` | 初始提交 `4070b15`、`3cd5405`；文档修复 `cbf0b07`（Commits 见仓库） | 项目协调、契约与 ADR、共享核心（`models`/`config`/`engine`）、`diffscope`、论文第 1–2 章、合并 PR #1–#4 | `【待填：本人确认】` |
+| 成员 B | `边傲然 / 20242081646` | PR #1：<https://github.com/KlldYKG/mutagate/pull/1>（`44ffaa5`、`ebc9742`） | `mutators/` 算子库（含 `INPLACE_SWAP`）、算子单测、3 对夹具、`docs/operators.md`、论文第 3 章 | `【待填：本人确认】` |
+| 成员 C | `曾彦瑾 / 20242081483` | PR #2：<https://github.com/KlldYKG/mutagate/pull/2>（`ebdcce4`、`6c28d86`） | `runner/` 隔离执行、进程树超时强杀、并行调度、执行测试、2 对夹具、论文第 4 章 | `【待填：本人确认】` |
+| 成员 D | `黄天恩 / 20232241039` | PR #3：<https://github.com/KlldYKG/mutagate/pull/3>（`14a4e1e`、`c150123`） | `report/` 四种渲染、`cli.py`、报告/CLI 测试、示例报告、2 对夹具、论文第 5 章 | `【待填：本人确认】` |
+| 成员 E | `梁贺铭 / 20242081280` | PR #4：<https://github.com/KlldYKG/mutagate/pull/4>（`c906a58`） | `store.py`/`report/core.py`/`history.py`、测试与验证脚本、CI、文档、论文草稿、演示脚本、发布 | `【待填：本人确认】` |
 
 ## 4. 自动贡献统计使用方法
 

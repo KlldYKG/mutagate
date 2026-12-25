@@ -71,7 +71,7 @@
 
 | Issue | 归属 | 任务 | 验收标准 | 状态 |
 |---|---|---|---|---|
-| #18 | 成员 A（组长） | GitHub 建仓、邀请 B–E、按本清单创建 Issues、推送 `main` 与 tag、记录仓库 URL 与 CI 链接 | 仓库可访问；成员有真实提交；GitHub 仓库 URL 已回填（<https://github.com/KlldYKG/mutagate>） | 已完成建仓、邀请与 PR #1–#4 合并；仓库 URL 与 CI 链接已回填；未在 GitHub 创建 Issues（以 PR #1–#4 记录）；`v1.1.0` tag/Release 待最终收尾提交后创建 |
+| #18 | 成员 A（组长） | GitHub 建仓、邀请 B–E、按本清单创建 Issues、推送 `main` 与 tag、记录仓库 URL 与 CI 链接 | 仓库可访问；成员有真实提交；GitHub 仓库 URL 已回填（<https://github.com/KlldYKG/mutagate>） | 已完成重建仓库、邀请与 PR #1–#4 合并（合并提交 `6d91606`、`5999668`、`d14911a`、`b960526`）；文档修复 `cbf0b07`；仓库 URL 与 CI 链接已回填；未在 GitHub 创建 Issues（以 PR #1–#4 记录）；`v1.1.0` tag/Release 随最终提交创建 |
 | #19 | 成员 A–E | 填写真实姓名/学号/GitHub 账号与贡献表；替换 CODEOWNERS/README/论文/计划中的成员占位；核对 `contribution_stats.py` 输出 | 全部成员占位替换；贡献表与真实提交一致 | 完成（A–E 姓名/学号/GitHub 账号已登记到 `docs/contributors.md`、README、`CODEOWNERS`、论文封面/附录 A/B；`scripts/contribution_stats.py` 与其测试已改为真实成员归属；贡献表提交/PR 链接已填，贡献占比与本人确认待各成员确认） |
 | #20 | 成员 E | 按 `demo/DEMO_SCRIPT.md` 排练并录制 5–8 分钟演示备份 | 录屏文件可播放；链接回填 `【待填：录屏文件路径/链接】`；现场若失败可切换 `examples/` | 待办 |
 | #21 | 成员 A | 向助教确认 `docs/ta-questions.md` 的 2 个问题并回填答复（选题、答辩/模板/提交细节） | `【待填：助教邮箱】` 等回填；ADR/论文相应更新 | 待办 |
