@@ -138,12 +138,16 @@ def build_parser() -> argparse.ArgumentParser:
         help="显式配置文件（mutagate.toml）；省略时自动发现 <repo>/mutagate.toml",
     )
 
+    check.add_argument("--plan", action="store_true", help="预览候选，跳过测试和证据库")
+    check.add_argument("--patches", action="store_true", help="在计划中展示源码差异")
     history_parser = subparsers.add_parser(
         "history",
         help="查看 mutant_evidence 证据库中的历史运行摘要",
         description="按写入顺序列出 evidence.db 的 mutant_evidence 表中每次运行的统计与证据缺口。",
     )
-    history_parser.add_argument("--db", type=Path, required=True, metavar="PATH", help="SQLite 证据库路径")
+    history_parser.add_argument(
+        "--db", type=Path, required=True, metavar="PATH", help="SQLite 证据库路径"
+    )
     history_parser.add_argument(
         "--format",
         dest="history_format",
@@ -164,7 +168,9 @@ def build_parser() -> argparse.ArgumentParser:
         help="对比 mutant_evidence 证据库中的两次运行",
         description="按 mutant_id 对比两次运行，列出新增/解决证据缺口与判定变化。",
     )
-    compare_parser.add_argument("--db", type=Path, required=True, metavar="PATH", help="SQLite 证据库路径")
+    compare_parser.add_argument(
+        "--db", type=Path, required=True, metavar="PATH", help="SQLite 证据库路径"
+    )
     compare_parser.add_argument(
         "--before",
         required=True,
@@ -190,6 +196,9 @@ def build_parser() -> argparse.ArgumentParser:
         help="列出算子目录的 ID、说明与示例",
         description="列出冻结的算子目录（v1.1 共 7 个算子）。",
     )
+    from .commands import register
+
+    register(subparsers)
     return parser
 
 
@@ -218,6 +227,27 @@ def _run_check_command(args: argparse.Namespace) -> int:
         _error(str(exc))
         return 2
 
+    if args.patches and not args.plan:
+        _error("--patches requires --plan")
+        return 2
+    if args.plan:
+        from .diffscope import DiffScopeError
+        from .preview import preview, render
+
+        try:
+            if args.db is not None:
+                raise ValueError("--plan cannot write --db")
+            text = render(
+                preview(args.repo, args.base, args.head, config, args.patches), args.report_format
+            )
+            if args.output is None:
+                _emit(sys.stdout, text)
+            else:
+                args.output.write_text(text, encoding="utf8")
+            return 0
+        except (ValueError, OSError, CheckError, DiffScopeError) as exc:
+            _error(str(exc))
+            return 2
     try:
         outcome = run_check(
             args.repo,
@@ -229,8 +259,7 @@ def _run_check_command(args: argparse.Namespace) -> int:
     except BaselineFailed as exc:
         _emit(
             sys.stderr,
-            "mutagate: 基线测试未通过，不进行测试有效性评估"
-            f"（{exc.baseline.reason}）\n",
+            f"mutagate: 基线测试未通过，不进行测试有效性评估（{exc.baseline.reason}）\n",
         )
         return 2
     except CheckError as exc:
@@ -303,6 +332,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     """CLI entry point; returns process exit code."""
     parser = build_parser()
     args = parser.parse_args(argv)
+    if hasattr(args, "handler"):
+        from .commands import dispatch
+
+        return dispatch(args, lambda text: _emit(sys.stdout, text), _error)
     if args.command == "list-operators":
         _emit(sys.stdout, format_operator_catalog() + "\n")
         return 0
