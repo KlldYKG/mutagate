@@ -142,6 +142,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     check.add_argument("--extended", action="store_true", help="启用全部扩展算子，--only 优先")
     check.add_argument("--only", action="append", metavar="OP", help="仅启用指定算子，可重复")
+    check.add_argument("--baseline-runs", type=int, default=1, help="基线运行次数 1–10")
+    check.add_argument("--mutant-runs", type=int, default=1, help="变异体运行次数 1–10")
+    check.add_argument(
+        "--repeat-scope", choices=("all", "survivors"), default="all", help="复测范围"
+    )
     check.add_argument("--strategy", choices=STRATEGIES, default="random", help="抽样分组策略")
     check.add_argument("--plan", action="store_true", help="预览候选，跳过测试和证据库")
     check.add_argument("--patches", action="store_true", help="在计划中展示源码差异")
@@ -235,6 +240,14 @@ def _run_check_command(args: argparse.Namespace) -> int:
         _error(str(exc))
         return 2
 
+    from .runner.stability import validate_runs
+
+    try:
+        validate_runs(args.baseline_runs)
+        validate_runs(args.mutant_runs)
+    except ValueError as exc:
+        _error(str(exc))
+        return 2
     if args.patches and not args.plan:
         _error("--patches requires --plan")
         return 2
@@ -265,6 +278,9 @@ def _run_check_command(args: argparse.Namespace) -> int:
             config,
             advisory=args.advisory,
             strategy=args.strategy,
+            baseline_runs=args.baseline_runs,
+            mutant_runs=args.mutant_runs,
+            repeat_scope=args.repeat_scope,
         )
     except BaselineFailed as exc:
         _emit(

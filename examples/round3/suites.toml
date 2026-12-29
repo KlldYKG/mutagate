@@ -1,0 +1,20 @@
+# For the CMP_SWAP fixture. Run only trusted commands.
+[[suite]]
+name = "adult"
+command = '{python} -c "from app import can_access; assert can_access(19)"'
+cost = 1
+
+[[suite]]
+name = "at_limit"
+command = '{python} -c "from app import can_access; assert can_access(18)"'
+cost = 2
+
+[[suite]]
+name = "below"
+command = '{python} -c "from app import can_access; assert not can_access(17)"'
+cost = 2
+
+[[suite]]
+name = "both"
+command = '{python} -c "from app import can_access; assert can_access(18) and not can_access(17)"'
+cost = 3

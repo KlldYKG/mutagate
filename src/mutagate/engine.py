@@ -32,7 +32,8 @@ from .mutators import (
 from .mutators.budget import allocate
 from .mutators.extended import VERSION, generate_extended
 from .report import build_summary, compute_stable_hash, derive_conclusion
-from .runner import IsolatedExecutor, MutantOutcome, run_mutants
+from .runner import IsolatedExecutor, MutantOutcome
+from .runner.stability import probe_baseline, repeat_mutants, validate_runs
 from .store import new_run_id, utc_now_iso
 
 
@@ -123,6 +124,9 @@ def run_check(
     *,
     advisory: bool = False,
     strategy: str = "random",
+    baseline_runs: int = 1,
+    mutant_runs: int = 1,
+    repeat_scope: str = "all",
 ) -> CheckOutcome:
     """Execute the full contract pipeline for ``repo`` at ``base..head``."""
     repo_path = Path(repo)
@@ -147,14 +151,17 @@ def run_check(
             config.timeout_sec,
             temp_root=temp_root / "runs",
         )
-        baseline = executor.run_baseline()
+        validate_runs(mutant_runs)
+        baseline = probe_baseline(executor, baseline_runs)
         if not baseline.passed:
             raise BaselineFailed(baseline)
 
         all_candidates = _collect_candidates(repo_path, snapshot_dir, base_sha, head_sha, config)
         selected, sampling = allocate(all_candidates, config.max_mutants, config.seed, strategy)
 
-        outcomes: list[MutantOutcome] = run_mutants(executor, selected, jobs=config.jobs)
+        outcomes: list[MutantOutcome] = repeat_mutants(
+            executor, selected, jobs=config.jobs, count=mutant_runs, scope=repeat_scope
+        )
 
     mutants = [
         _mutant_dict(candidate, outcome)
