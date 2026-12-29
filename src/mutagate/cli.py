@@ -138,6 +138,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="显式配置文件（mutagate.toml）；省略时自动发现 <repo>/mutagate.toml",
     )
 
+    from .mutators.budget import STRATEGIES
+
+    check.add_argument("--extended", action="store_true", help="启用全部扩展算子，--only 优先")
+    check.add_argument("--only", action="append", metavar="OP", help="仅启用指定算子，可重复")
+    check.add_argument("--strategy", choices=STRATEGIES, default="random", help="抽样分组策略")
     check.add_argument("--plan", action="store_true", help="预览候选，跳过测试和证据库")
     check.add_argument("--patches", action="store_true", help="在计划中展示源码差异")
     history_parser = subparsers.add_parser(
@@ -223,6 +228,9 @@ def _run_check_command(args: argparse.Namespace) -> int:
             seed=args.seed,
             jobs=args.jobs,
         )
+        from .mutators.budget import restrict
+
+        config = restrict(config, args.only, args.extended)
     except ConfigError as exc:
         _error(str(exc))
         return 2
@@ -238,7 +246,8 @@ def _run_check_command(args: argparse.Namespace) -> int:
             if args.db is not None:
                 raise ValueError("--plan cannot write --db")
             text = render(
-                preview(args.repo, args.base, args.head, config, args.patches), args.report_format
+                preview(args.repo, args.base, args.head, config, args.patches, args.strategy),
+                args.report_format,
             )
             if args.output is None:
                 _emit(sys.stdout, text)
@@ -255,6 +264,7 @@ def _run_check_command(args: argparse.Namespace) -> int:
             args.head,
             config,
             advisory=args.advisory,
+            strategy=args.strategy,
         )
     except BaselineFailed as exc:
         _emit(

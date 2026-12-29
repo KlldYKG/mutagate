@@ -14,17 +14,17 @@ from .diffscope import (
     validate_repository,
 )
 from .engine import _collect_candidates
-from .mutators import sample_candidates
+from .mutators.budget import allocate
 
 
-def preview(repo, base, head, config, patches=False):
+def preview(repo, base, head, config, patches=False, strategy="random"):
     validate_repository(repo)
     start, end = (resolve_commit(repo, x) for x in (base, head))
     with tempfile.TemporaryDirectory(prefix="mutagate-plan-") as tmp:
         root = Path(tmp) / "head"
         export_snapshot(repo, end, root)
         pool = _collect_candidates(repo, root, start, end, config)
-        selected, sampling = sample_candidates(pool, config.max_mutants, config.seed)
+        selected, sampling = allocate(pool, config.max_mutants, config.seed, strategy)
         totals = Counter(c.file for c in pool)
         counts = Counter(c.file for c in selected)
         files = []
