@@ -46,6 +46,7 @@ class Config:
     seed: int = DEFAULT_SEED
     jobs: int = DEFAULT_JOBS
     ignore_operators: tuple[str, ...] = ()
+    extended: tuple[str, ...] = ()
 
 
 def _require_non_empty_str(value: Any, name: str, source: str) -> str:

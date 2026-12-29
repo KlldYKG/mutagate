@@ -28,8 +28,9 @@ from .mutators import (
     MutationGenerationError,
     canonical_sort_key,
     generate_candidates,
-    sample_candidates,
 )
+from .mutators.budget import allocate
+from .mutators.extended import VERSION, generate_extended
 from .report import build_summary, compute_stable_hash, derive_conclusion
 from .runner import IsolatedExecutor, MutantOutcome, run_mutants
 from .store import new_run_id, utc_now_iso
@@ -89,6 +90,10 @@ def _collect_candidates(
                     ignore_operators=config.ignore_operators,
                 )
             )
+            if config.extended:
+                candidates.extend(
+                    generate_extended(changed.path, source, changed.changed_lines, config.extended)
+                )
         except MutationGenerationError as exc:
             raise CheckError(f"变异生成失败: {exc}") from exc
     candidates.sort(key=canonical_sort_key)
@@ -117,6 +122,7 @@ def run_check(
     config: Config,
     *,
     advisory: bool = False,
+    strategy: str = "random",
 ) -> CheckOutcome:
     """Execute the full contract pipeline for ``repo`` at ``base..head``."""
     repo_path = Path(repo)
@@ -145,16 +151,10 @@ def run_check(
         if not baseline.passed:
             raise BaselineFailed(baseline)
 
-        all_candidates = _collect_candidates(
-            repo_path, snapshot_dir, base_sha, head_sha, config
-        )
-        selected, sampling = sample_candidates(
-            all_candidates, config.max_mutants, config.seed
-        )
+        all_candidates = _collect_candidates(repo_path, snapshot_dir, base_sha, head_sha, config)
+        selected, sampling = allocate(all_candidates, config.max_mutants, config.seed, strategy)
 
-        outcomes: list[MutantOutcome] = run_mutants(
-            executor, selected, jobs=config.jobs
-        )
+        outcomes: list[MutantOutcome] = run_mutants(executor, selected, jobs=config.jobs)
 
     mutants = [
         _mutant_dict(candidate, outcome)
@@ -166,7 +166,7 @@ def run_check(
     report: dict[str, Any] = {
         "schema_version": SCHEMA_VERSION,
         "tool_version": get_version(),
-        "operator_catalog_version": OPERATOR_CATALOG_VERSION,
+        "operator_catalog_version": VERSION if config.extended else OPERATOR_CATALOG_VERSION,
         "base_sha": base_sha,
         "head_sha": head_sha,
         "test_cmd": config.test_cmd,

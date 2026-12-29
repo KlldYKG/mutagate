@@ -4,12 +4,13 @@ import argparse
 import json
 from pathlib import Path
 
-from . import behavior, impact
+from . import behavior, impact, witness
 from .config import load_config, resolve_config
 from .diffscope import DiffScopeError, resolve_commit, validate_repository
 from .engine import CheckError
+from .mutators import extended
 
-COMMANDS = (impact, behavior)
+COMMANDS = (impact, behavior, extended, witness)
 
 
 def register(subparsers):
