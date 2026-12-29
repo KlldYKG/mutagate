@@ -107,7 +107,7 @@ def build_parser() -> argparse.ArgumentParser:
     check.add_argument(
         "--format",
         dest="report_format",
-        choices=("terminal", "json", "html", "markdown"),
+        choices=("terminal", "json", "html", "markdown", "dashboard"),
         default="terminal",
         help="报告格式（默认 terminal）",
     )
@@ -219,6 +219,10 @@ def _render_report(report_format: str, report: dict) -> str:
         return render_json(report)
     if report_format == "markdown":
         return render_markdown(report)
+    if report_format == "dashboard":
+        from .report.dashboard import render_dashboard
+
+        return render_dashboard(report)
     return render_html(report)
 
 
