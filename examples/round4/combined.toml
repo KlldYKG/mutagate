@@ -1,0 +1,6 @@
+[[suite]]
+name="weak"
+command="{python} weak.py"
+[[suite]]
+name="strong"
+command="{python} strong.py"

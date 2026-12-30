@@ -1,0 +1,13 @@
+[gate]
+min_matched = 3
+min_overlap = 100
+min_score = 100
+max_regressions = 0
+max_incomplete = 0
+max_survivors = 0
+max_lost_cells = 0
+
+[operator]
+CMP_SWAP = 100
+LIMIT_UP = 100
+LIMIT_DOWN = 100

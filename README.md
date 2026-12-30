@@ -1,5 +1,27 @@
 # Mutagate（补丁证验）
 
+## 第四轮 · 行为证据实验（未发布）
+
+[复现实验](docs/round4/README.md) · [结果与反例](docs/round4/RESULTS.md) · 比较重复证据、边界输入、在线调度与测试组贡献。
+
+## 第三轮扩展（未发布）
+
+[运行实验与按模块阅读文档](docs/round3/README.md) · impact 定位依赖，extensions 列出 17 个扩展算子，matrix 执行多组测试，portfolio 选择预算内组合，archive 归档并检查退步。
+
+## 第二轮扩展（未发布）
+
+在原有 check 命令中按需添加下列参数。默认行为保持兼容。
+
+| 模块 | 入口 | 验证重点 |
+|---|---|---|
+| [A 预览](docs/round2/A.md) | `--plan --patches` | 不执行测试即可检查差异 |
+| [B 分层抽样](docs/round2/B.md) | `--strategy pair --only CMP_SWAP` | 固定种子复现候选 |
+| [C 复测](docs/round2/C.md) | `--baseline-runs 2 --mutant-runs 2` | 分歧记录 ERROR |
+| [D 离线审查](docs/round2/D.md) | `--format dashboard --output review.html` | 搜索、筛选、打印 |
+| [E 历史门禁](docs/round2/E.md) | `mutagate trend --db evidence.db` | 区分退步和新增存活 |
+
+下文及原实验报告记录 v1.1.0，扩展以本节和分模块文档为准。
+
 > 补丁级定向变异证据门禁：给定 Git 仓库的 `base..head` 变更，只对改动涉及的 Python 代码生成定向变异体，在隔离快照中运行既有测试，输出“哪些改动被测试杀死（KILLED）、哪些存活（SURVIVED，即证据缺口）”的离线证据报告。
 
 > **名称说明**：项目原名 PatchProof（补丁证验）。2026-12-18 开工查重发现 PyPI 已存在 `patchproof 0.1.0`，GitHub 也有多个同名/近名项目；按 ADR-000 预设规则启用备用名 **Mutagate**（发行包、导入包与 CLI 均为 `mutagate`）。工作区目录 `patchproof/` 仅为本次任务容器，仓库内代码、配置与命令统一使用 `mutagate`。完整查重证据与决策见 [ADR-001](docs/decisions/001-name-fallback.md)。当前版本 **1.1.0**（v1.0.0 保留为历史 tag；v1.1.0 为按 ADR-003 的向后兼容扩展）。

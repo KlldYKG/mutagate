@@ -1,0 +1,4 @@
+[[suite]]
+name = "adult"
+command = '{python} -c "from app import can_access; assert can_access(19)"'
+cost = 1

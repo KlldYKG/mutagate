@@ -1,0 +1,3 @@
+[[suite]]
+name="serialization"
+command="""{python} -c "import sys,json,hashlib; sys.path.insert(0,'src'); from mutagate.report.core import compute_stable_hash,build_summary; d=dict(tool_version='1',base_sha='a',head_sha='b',test_cmd='测试',operator_catalog_version='1',mutants=[],summary=build_summary([])); expected=json.dumps(d,sort_keys=True,ensure_ascii=False,separators=(',',':')); assert compute_stable_hash(d)==hashlib.sha256(expected.encode()).hexdigest()" """
