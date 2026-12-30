@@ -1,0 +1,9 @@
+include CHANGELOG.md CONTRIBUTING.md ROADMAP.md CODEOWNERS
+recursive-include docs *.md
+recursive-include demo *.md
+recursive-include scripts *.py
+recursive-include verify *.py
+recursive-include tests *.py
+recursive-include fixtures *.py *.yaml *.toml
+recursive-include examples *.py *.json *.html *.md *.toml
+global-exclude *.py[cod]

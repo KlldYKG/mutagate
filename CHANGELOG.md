@@ -1,10 +1,25 @@
 # Changelog
 
-本文件遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
+本文件遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，早期版本按[语义化版本](https://semver.org/lang/zh-CN/)编号。2.0.0 采用产品里程碑编号，兼容范围见下文。
 
 ## [Unreleased]
 
 （无）
+
+## [2.0.0] - 2026-12-30
+
+### 新增
+
+- 预览与分层抽样、重复运行、离线仪表板和证据趋势。
+- 静态影响分析、17 个可选算子、多组矩阵、预算组合与归档门禁。
+- 行为分簇、有界反例、在线调度、测试贡献和多策略回放。
+
+### 修正与兼容性
+
+- CLI 帮助展示全部 15 个命令，端到端测试从项目元数据核对版本。同步刷新强弱报告与演示步骤。
+- 本次主版本号代表第二代产品。保留默认算子目录 1.1 与 check JSON 1.0。工具版本参与 stable_hash，升级后需重新建立哈希基准。
+
+[发布与安装](docs/releases/v2.0.0.md) · [完整差异](https://github.com/KlldYKG/mutagate/compare/v1.1.0...v2.0.0)
 
 ## [1.1.0] - 2026-12-19
 

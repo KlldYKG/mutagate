@@ -1,3 +1,17 @@
+# Mutagate 2.0.0 验收记录 · 2026-12-30
+
+本地环境为 Windows、Python 3.12.14。基于五个扩展 PR 合并后的 1dabfd6，安装 2.0.0 开发包并重新生成两组示例后执行下列检查。
+
+| 检查 | 实测结果 |
+|---|---|
+| python verify/acceptance.py | 7/7，默认 7 个算子、14 对夹具 70 文件、示例 4 文件、Ruff 和 408 项测试全部通过，pytest 用时 118.07 秒 |
+| python -m pip check | 依赖完整 |
+| scripts/research_cases.py 带 --history | 历史模块原组 9/12，补入序列化组后 12/12，两次均无超时或错误 |
+| behavior 选 at_limit | 原始计数 2/3，参考行为簇 1/2，排除 0 |
+| study 对 combined.json 回放 | 18 格，30 个种子，排除 0 行 |
+
+复现方式见[复现指南](REPRODUCE.md)。远程结果按[工作流](https://github.com/KlldYKG/mutagate/actions/workflows/ci.yml)的具体提交核查。以下保留旧版原始记录。
+
 # 验证日志（实测记录）
 
 - 记录日期：2026-12-19（v1.1.0 最终验证）；2026-12-21 追加合并后验证与 GitHub Actions 实跑记录；v1.0.0 记录于 2026-12-18，历史 tag `v1.0.0` 保留

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "tool_version": "1.1.0",
+  "tool_version": "2.0.0",
   "operator_catalog_version": "1.1",
   "base_sha": "934f7e2ac5c2e64750882107556631c97b42e838",
   "head_sha": "94bc59e2a338ddfe1ccbd01652ae13a69b7c11ed",
@@ -8,7 +8,7 @@
   "baseline": {
     "passed": true,
     "exit_code": 0,
-    "duration_ms": 655,
+    "duration_ms": 371,
     "timed_out": false
   },
   "sampling": {
@@ -28,7 +28,7 @@
       "original": "and",
       "mutated": "or",
       "verdict": "KILLED",
-      "duration_ms": 724,
+      "duration_ms": 423,
       "reason": "test command failed with exit code 1"
     }
   ],
@@ -42,5 +42,5 @@
   },
   "conclusion": "PASS",
   "advisory": false,
-  "stable_hash": "445abaf80c3527098ce8a85f9e10f4f6bed9b0fdc0796be75da880dd01d2fd06"
+  "stable_hash": "8e9cd9759e9591630754c93c59ebe0cc4a1082754e23e5f16524d50733998145"
 }

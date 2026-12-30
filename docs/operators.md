@@ -1,4 +1,28 @@
-# 算子目录 v1.1（Operators）
+# 默认与扩展算子
+
+默认目录保持 1.1。用 `mutagate extensions` 查看以下 17 条扩展规则，用 `check --extended` 一起启用，或用 `--only LIMIT_UP` 指定单条。详见[规则约束](round3/B.md)。
+
+| ID | 类别 | 改写示意 | 用途 |
+|---|---|---|---|
+| LIMIT_UP | boundary | `x < 3` → `x < 4` | 比较中的整数界限加一 |
+| LIMIT_DOWN | boundary | `x < 3` → `x < 2` | 比较中的整数界限减一 |
+| RANGE_STOP | boundary | `range(n)` → `range((n) - 1)` | 缩小正向 range 的停止值 |
+| SLICE_START | boundary | `a[i:j]` → `a[(i) + 1:j]` | 切片左端右移一位 |
+| SLICE_STOP | boundary | `a[i:j]` → `a[i:(j) - 1]` | 切片右端左移一位 |
+| INDEX_NEXT | boundary | `a[0]` → `a[1]` | 整数下标后移一位 |
+| MEMBER_SWAP | predicate | `x in xs` → `x not in xs` | 成员关系反转 |
+| IDENTITY_SWAP | predicate | `x is None` → `x is not None` | 对象身份判断反转 |
+| DROP_NOT | predicate | `not ok` → `ok` | 去除逻辑取反 |
+| QUANTIFIER_SWAP | predicate | `all(xs)` → `any(xs)` | 全称和存在量词互换 |
+| EXTREME_SWAP | call | `min(x,y)` → `max(x,y)` | 最小值和最大值互换 |
+| ROUND_SWAP | call | `math.floor(v)` → `math.ceil(v)` | 上下取整互换 |
+| SORT_ORDER | call | `sorted(xs)` → `sorted(xs, reverse=True)` | 改变默认排序方向 |
+| ABS_DROP | call | `abs(x)` → `(x)` | 保留参数但去掉绝对值运算 |
+| SIGN_SWAP | numeric | `-x` → `+x` | 正负一元运算互换 |
+| SHIFT_SWAP | numeric | `x << n` → `x >> n` | 左右移位互换 |
+| BIT_SWAP | numeric | `x & y` → `x | y` | 按位与和按位或互换 |
+
+## 默认目录 v1.1
 
 - 目录版本：`1.1`（v1.0 冻结于 2026-12-18，见 ADR-002；v1.1 按 ADR-003 追加 `INPLACE_SWAP`）
 - 实现位置：`src/mutagate/mutators/`

@@ -1,3 +1,17 @@
+# 扩展阶段贡献记录
+
+同一仓库的三轮扩展按模块合并。每行链接可查看提交、差异和评审记录。
+
+| 成员 | GitHub | 负责内容 | PR | 合并提交 |
+|---|---|---|---|---|
+| A | KlldYKG | 预览、影响分析、行为分簇 | [#5](https://github.com/KlldYKG/mutagate/pull/5) | 7343abe |
+| B | KLLDzs | 分层预算、扩展算子、反例搜索 | [#6](https://github.com/KlldYKG/mutagate/pull/6) | 17949cd |
+| C | Holy-Vivian | 复测、矩阵执行、在线调度 | [#7](https://github.com/KlldYKG/mutagate/pull/7) | 0d9cff6 |
+| D | tteok11 | 离线报告、组合选择、贡献归因 | [#8](https://github.com/KlldYKG/mutagate/pull/8) | 7acd681 |
+| E | klldlhm | 趋势、归档门禁、对照实验 | [#9](https://github.com/KlldYKG/mutagate/pull/9) | 1dabfd6 |
+
+## 早期版本原始记录
+
 # 成员信息与分工
 
 > **登记状态（2026-12-21）**：本文件是成员真实信息的统一登记处。成员 A–E 的姓名、学号、GitHub 账号均已按组长提供的名单登记（A：于凯歌 / 20242081467 / `KlldYKG`；B：边傲然 / 20242081646 / `KLLDzs`；C：曾彦瑾 / 20242081483 / `Holy-Vivian`；D：黄天恩 / 20232241039 / `tteok11`；E：梁贺铭 / 20242081280 / `klldlhm`）。仓库已建、成员已邀请、PR #1–#4 均已合并，GitHub Actions 两个 Python 版本通过。仍待填写：演示录屏链接、助教答复与论文模板/提交信息、贡献表本人确认。

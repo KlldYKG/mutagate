@@ -56,7 +56,6 @@ def build_parser() -> argparse.ArgumentParser:
     subparsers = parser.add_subparsers(
         dest="command",
         required=True,
-        metavar="{check,list-operators,history,compare}",
     )
 
     check = subparsers.add_parser(

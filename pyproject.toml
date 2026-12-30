@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mutagate"
-version = "1.1.0"
+version = "2.0.0"
 description = "Patch-level mutation evidence gate for Python test suites"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -27,6 +27,10 @@ dependencies = ["libcst>=1.4,<2"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.urls]
+Repository = "https://github.com/KlldYKG/mutagate"
+Changelog = "https://github.com/KlldYKG/mutagate/blob/main/CHANGELOG.md"
 
 [project.scripts]
 mutagate = "mutagate.cli:main"

@@ -175,7 +175,7 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding-top: 
 <span class="brand">Mutagate · 补丁证验</span>
 <span class="chip">schema 1.0</span>
 <span class="chip">catalog v1.1</span>
-<span class="chip">tool 1.1.0</span>
+<span class="chip">tool 2.0.0</span>
 
 </div>
 <h1>全部变异体被杀死</h1>
@@ -187,7 +187,7 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding-top: 
 <div class="meta-row"><dt>Base</dt><dd class="mono" title="934f7e2ac5c2e64750882107556631c97b42e838">934f7e2ac5c2e64750882107556631c97b42e838</dd></div>
 <div class="meta-row"><dt>Head</dt><dd class="mono" title="94bc59e2a338ddfe1ccbd01652ae13a69b7c11ed">94bc59e2a338ddfe1ccbd01652ae13a69b7c11ed</dd></div>
 <div class="meta-row"><dt>测试命令</dt><dd class="mono">{python} -m pytest -q</dd></div>
-<div class="meta-row"><dt>Stable hash</dt><dd class="mono">445abaf80c3527098ce8a85f9e10f4f6bed9b0fdc0796be75da880dd01d2fd06</dd></div>
+<div class="meta-row"><dt>Stable hash</dt><dd class="mono">8e9cd9759e9591630754c93c59ebe0cc4a1082754e23e5f16524d50733998145</dd></div>
 </dl>
 </div>
 <div class="donut-wrap">
@@ -218,7 +218,7 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding-top: 
 <h2><span class="section-no">02</span>全部变异体</h2>
 <p class="section-lead">共 1 个变异体，按位置稳定排序；每个变异体只在隔离副本中改动一处。</p>
 <div class="table-wrap"><table><thead><tr><th>判定</th><th>变异体 ID</th><th>位置</th><th>算子</th><th>变异</th><th>耗时</th><th>原因</th></tr></thead><tbody>
-<tr><td><span class="badge badge-killed">KILLED · 已捕获</span></td><td class="mono id">BOOLOP_SWAP@app.py:2:26#e7a74091</td><td class="mono">app.py:2:26</td><td class="mono">BOOLOP_SWAP</td><td class="mono change">and <span class="arrow">→</span> or</td><td class="num">724 ms</td><td class="reason">test command failed with exit code 1</td></tr>
+<tr><td><span class="badge badge-killed">KILLED · 已捕获</span></td><td class="mono id">BOOLOP_SWAP@app.py:2:26#e7a74091</td><td class="mono">app.py:2:26</td><td class="mono">BOOLOP_SWAP</td><td class="mono change">and <span class="arrow">→</span> or</td><td class="num">483 ms</td><td class="reason">test command failed with exit code 1</td></tr>
 </tbody></table></div>
 </section>
 
@@ -227,7 +227,7 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding-top: 
 <pre class="code-block"><code>mutagate check --repo . --base 934f7e2ac5c2e64750882107556631c97b42e838 --head 94bc59e2a338ddfe1ccbd01652ae13a69b7c11ed --test-cmd &quot;{python} -m pytest -q&quot; --seed 0 --max-mutants 50</code></pre>
 <p class="reproduce-note">在仓库根目录执行（若存在 mutagate.toml 请保留同一配置）；复现时请确保 base/head 提交对象可解析。stable_hash 不包含耗时与时间戳，可用于确定性比对。</p>
 <dl class="kv-grid" style="margin-top:16px">
-<div><dt>基线</dt><dd>通过 · 退出码 0 · 645 ms</dd></div>
+<div><dt>基线</dt><dd>通过 · 退出码 0 · 406 ms</dd></div>
 <div><dt>抽样</dt><dd>sampled=false（否） · 1/1 · seed 0 · 上限 50</dd></div>
 <div><dt>算子目录</dt><dd>v1.1（7 个算子）</dd></div>
 </dl>
@@ -242,6 +242,6 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding-top: 
 </ul>
 </section>
 </main>
-<footer>Mutagate 1.1.0 · 补丁级定向变异证据 · stable_hash 445abaf80c352709…</footer>
+<footer>Mutagate 2.0.0 · 补丁级定向变异证据 · stable_hash 8e9cd9759e959163…</footer>
 </body>
 </html>

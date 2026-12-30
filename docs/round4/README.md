@@ -24,4 +24,4 @@ python -m mutagate study --matrix ../lab-run/combined.json --seeds 30
 | [D](D.md) | 删掉这组测试，丢掉了什么？ | contribution |
 | [E](E.md) | 结论对预算、随机种子和成本有多敏感？ | study |
 
-默认 check 仍用原七算子，扩展通过 --only 或 --extended 开启。保留旧项目版本号与既有报告，未发布。矩阵记录中的源码片段、相对路径与环境信息分享前需检查。
+默认 check 仍用原七算子，扩展通过 --only 或 --extended 开启。版本与复现方法见[发布记录](../../CHANGELOG.md)。矩阵记录中的源码片段、相对路径与环境信息分享前需检查。

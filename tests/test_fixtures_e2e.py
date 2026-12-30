@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+import tomllib
 from pathlib import Path
 
 import pytest
@@ -111,7 +112,9 @@ def test_fixture_end_to_end(strength: str, operator_id: str, tmp_path) -> None:
 
     assert report["schema_version"] == "1.0"
     assert report["operator_catalog_version"] == "1.1"
-    assert report["tool_version"] == "1.1.0"
+    assert report["tool_version"] == tomllib.loads(
+        (PROJECT_ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    )["project"]["version"]
     assert report["base_sha"] == base_sha
     assert report["head_sha"] == head_sha
     assert report["test_cmd"] == "{python} -m pytest -q"

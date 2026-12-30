@@ -4,7 +4,7 @@ Mutagate（补丁证验）是一个五人课程项目。本文件约定分支、
 
 ## 1. 角色与模块边界
 
-| 成员 | 负责目录/模块（v1.1 核心代码均衡版） | 论文章节 |
+| 成员 | 负责目录/模块（基础模块） | 论文章节 |
 |---|---|---|
 | 成员 A（默认组长） | `src/mutagate/diffscope/`、`engine.py`、`models.py`、`config.py`，项目协调 | 第 1–2 章（引言、需求分析） |
 | 成员 B | `src/mutagate/mutators/` + `CMP_SWAP`/`BOOL_FLIP`/`INPLACE_SWAP` 夹具 | 第 3 章（设计：算子与契约） |
@@ -12,7 +12,7 @@ Mutagate（补丁证验）是一个五人课程项目。本文件约定分支、
 | 成员 D | `src/mutagate/report/`（HTML/JSON/终端/Markdown 渲染）、`cli.py`、`examples/` + `COND_NEGATE`/`RETURN_NONE` 夹具 | 第 5 章（实现：报告与可视化） |
 | 成员 E | `store.py`、`report/core.py`、`history.py`、`verify/`、`tests/`、`scripts/`、CI、`docs/`、`paper/`、发布 | 第 6–7 章（测试验证、局限与未来工作） |
 
-成员真实姓名、学号、GitHub 账号统一见 `docs/contributors.md` 的占位表，在正式提交前由组长填写。跨模块改动须由对应 CODEOWNERS 评审。
+扩展模块与合并记录见[贡献表](docs/contributors.md)。跨模块改动须由对应 CODEOWNERS 评审。
 
 ## 2. 分支命名
 
@@ -90,7 +90,7 @@ python scripts/contribution_stats.py --repo .
 
 ## 7. 发布流程
 
-1. 更新 `pyproject.toml` 版本、`CHANGELOG.md`、`docs/verification-log.md`。
-2. 全量运行质量门禁（见 README“质量门禁”与 `verify/acceptance.py`）。
-3. 组长提交发布提交并打 annotated tag `v1.1.0`（保留历史 tag `v1.0.0`）；推送 `main` 与 tag 到 GitHub。
-4. 按课程要求导出论文电子版、打印纸质版并提交给助教；时间、邮箱、地点等未定信息见 `docs/ta-questions.md` 的 `【待填：…】`。
+1. 确定兼容范围，更新 pyproject.toml、CHANGELOG、README 与发布说明。
+2. 重装开发包，重新生成示例，按[复现指南](docs/REPRODUCE.md)验收并记录环境。
+3. 检查源码包和 wheel，在新环境验证安装与命令。组长将发布提交推送至 main，等待两个 CI 作业通过。
+4. 在通过验收的提交上创建带注释的版本标签，发布 GitHub Release 和 SHA-256 校验文件。核对标签、下载内容和最新版本指向。
