@@ -150,6 +150,14 @@ def build_parser() -> argparse.ArgumentParser:
     check.add_argument("--strategy", choices=STRATEGIES, default="random", help="抽样分组策略")
     check.add_argument("--plan", action="store_true", help="预览候选，跳过测试和证据库")
     check.add_argument("--patches", action="store_true", help="在计划中展示源码差异")
+    trend = subparsers.add_parser("trend", help="分组趋势和相邻运行回归")
+    trend.add_argument("--db", type=Path, required=True)
+    trend.add_argument("--group", choices=("operator", "file"), default="file")
+    trend.add_argument("--limit", type=int, default=10)
+    trend.add_argument("--format", choices=("terminal", "json"), default="terminal")
+    trend.add_argument(
+        "--fail-on-regression", action="store_true", help="最近两轮出现杀死转存活时返回 1"
+    )
     history_parser = subparsers.add_parser(
         "history",
         help="查看 mutant_evidence 证据库中的历史运行摘要",
@@ -371,6 +379,16 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 0
     if args.command == "check":
         return _run_check_command(args)
+    if args.command == "trend":
+        from .trends import command
+
+        try:
+            output, status = command(args)
+        except (ValueError, HistoryError, StoreError) as exc:
+            _error(str(exc))
+            return 2
+        _emit(sys.stdout, output)
+        return status
     if args.command == "history":
         return _run_history_command(args)
     if args.command == "compare":
