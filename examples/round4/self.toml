@@ -1,0 +1,15 @@
+[[suite]]
+name="pass"
+command="""{python} -c "import sys; sys.path.insert(0,'src'); from mutagate.report.core import build_summary as s, derive_conclusion as d; assert d(s(['KILLED']))=='PASS'" """
+
+[[suite]]
+name="mixed"
+command="""{python} -c "import sys; sys.path.insert(0,'src'); from mutagate.report.core import build_summary as s, derive_conclusion as d; r=s(['KILLED','SURVIVED']); assert r['score']==0.5 and d(r)=='FAIL'" """
+
+[[suite]]
+name="empty"
+command="""{python} -c "import sys; sys.path.insert(0,'src'); from mutagate.report.core import build_summary as s, derive_conclusion as d; assert d(s([]))=='NO_MUTANTS'" """
+
+[[suite]]
+name="error"
+command="""{python} -c "import sys; sys.path.insert(0,'src'); from mutagate.report.core import build_summary as s, derive_conclusion as d; assert d(s(['TIMEOUT']))=='INCOMPLETE' and d(s(['ERROR']))=='INCOMPLETE'" """
