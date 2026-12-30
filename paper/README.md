@@ -1,3 +1,7 @@
-# 课程论文归档
+# 第 51 组课程实验报告
 
-本目录的论文草稿和 Word 实验报告对应早期版本，保留当时的分工、数据和截图。2.0.0 的复现步骤、实验范围和最新合并记录分别见[复现指南](../docs/REPRODUCE.md)、[实验记录](../docs/round4/RESULTS.md)和[贡献表](../docs/contributors.md)。请勿将早期测试数量作为新版验收结果。
+[下载 Word 实验报告](Mutagate_大作业实验报告.docx)
+
+《面向 Git 补丁的定向变异测试与行为分析系统》基于 Mutagate v2.0.0。第 7 章分别列出五名成员各 20% 的自评贡献度，以及从建仓到正式发布的 Git 工程量统计。
+
+相关资料见[复现指南](../docs/REPRODUCE.md)、[实验记录](../docs/round4/RESULTS.md)和[贡献表](../docs/contributors.md)。本目录中的论文草稿保留早期版本内容。
