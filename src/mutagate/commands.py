@@ -4,13 +4,13 @@ import argparse
 import json
 from pathlib import Path
 
-from . import adaptive, behavior, impact, matrix, witness
+from . import adaptive, behavior, contribution, impact, matrix, portfolio, witness
 from .config import load_config, resolve_config
 from .diffscope import DiffScopeError, resolve_commit, validate_repository
 from .engine import CheckError
 from .mutators import extended
 
-COMMANDS = (impact, behavior, extended, witness, matrix, adaptive)
+COMMANDS = (impact, behavior, extended, witness, matrix, adaptive, portfolio, contribution)
 
 
 def register(subparsers):
